@@ -1,104 +1,140 @@
 # HawkWorks Payload Standard
 
-- **Document status:** Published — derived directly from the designer's original Fusion 360 files. Geometry is measured from the STEP export; items not present in the CAD are listed as open items.
-- **Version:** `v1.0` (2026-12-25)
-- **Source of truth:** [`source/fusion-export-2026-12-25/Viterbo Payload Standard.step`](source/fusion-export-2026-12-25/Viterbo%20Payload%20Standard.step) (corrected export, 2026-12-25 02:31); originals `.step` / `.f3z` / `.zip` archived in the same folder
+- **Document status:** Published — derived from the designer's original Fusion 360 files, with design intent and normative/reference classification clarified by the creator (Jon Fortney) on 2026-12-25.
+- **Version:** `v1.1` (2026-12-25)
+- **Source of truth for dimensions:** [`source/fusion-export-2026-12-25/Viterbo Payload Standard.step`](source/fusion-export-2026-12-25/Viterbo%20Payload%20Standard.step) (corrected export, 2026-12-25 02:31); originals `.step` / `.f3z` / `.zip` are in the same folder.
 - **Executable model:** [`cad/`](cad/) (CadQuery package `viterbo_payload_standard`)
 - **Introduced by:** third-year HW-6XX project (HW-610 / HW-620 / HW-630)
 
-## 1. Scope — the payload standard includes the Avionics Plate
+## 1. Purpose and design intent
 
-The third-year HW-6XX project introduced a new **payload standard**. It covers the payload interface — the **Bottom Plate** and its diagonal mounting grid — together with the **Avionics Plate** that mounts above it as part of the same assembly. The Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware. The Avionics Plate is an integral part of this standard, not a separate one:
+In the first year of HawkWorks drones, two drone teams built **HW-600** and **HW-800**, each to its own requirements and budget. The payload team ("Team Guppy") wanted to support both, but had to build to two completely different hardware setups. Removing that friction became a hard requirement when the third-year systems-engineering drone section (run as a student instructor by Jon Fortney) set out to build the HW-6XX aircraft.
 
-- **Part A — Bottom Plate and payload interface** (`PAY-M-*`): the large plate and its diagonal mounting grid where payloads mount.
-- **Part B — Avionics Plate** (`AVP-M-*`): the smaller rounded-diamond plate that mounts above the Bottom Plate and carries the avionics-side cut-outs and hole patterns.
-- **Shared assembly stack and hardware** (`PAY-S-*`): the four cardinal standoff positions, sleeves, press-fit threaded standoffs, and M3 press-fit inserts that hold the two plates together.
+The goal of the standard is that a student can:
 
-All dimensions are in millimetres and are measured directly from the original Fusion 360 STEP export. Unless marked **[TBC]**, values are direct measurements of the exported geometry. Requirement IDs keep their prefixes (`PAY-` for Parts A and the shared stack, `AVP-` for the Avionics Plate).
+1. build a payload;
+2. build a dedicated **Avionics Plate** to go with that payload if needed;
+3. test the pair on the bench; and
+4. walk into the lab and mount both on any HawkWorks drone in a few minutes.
 
-![Standard assembly — top view](docs/images/assembly_top.png)
+The standard is **flight-controller agnostic**. It does not require a Pixhawk 6X. However, much of the reference design is built around the **Pixhawk 6X**: four Holybro Pixhawk 6X units with standard carriers were bought for the third-year project because they are very well documented and their standards are open source (exact carrier variant TBC). The 6X is a reference implementation context, not a requirement.
 
-## 2. Coordinate system and stack
+## 2. What is actually required (normative) vs reference
+
+The Fusion 360 assembly named *"Viterbo Payload Standard"* is the **reference design**. Several of its dimensions are reference choices, not hard requirements. Per the creator:
+
+| Topic | Status | What the standard actually says |
+|---|---|---|
+| Payload mounting holes | **Standard** | **M3 holes in an X pattern on a 10 mm grid**. Grid points are all (±10k, ±10k) mm; neighbouring holes along a diagonal are 10√2 ≈ **14.142 mm** apart. The value is arbitrary — it only needed to be a standard. |
+| Number / extent of grid holes | **Standard** | "As many holes as you can fit in your frame." There is no hard minimum or maximum. The reference stops at a 200 × 200 mm pattern (k = −10..10, i.e. 41 points). M3 is suitable throughout. |
+| Bottom plate thickness | **Reference / default** | Plate thickness is **not** part of the standard; **3 mm is the default** because the drones use carbon-fibre sheet plates. |
+| Reference Bottom Plate size | **Reference only** | 380 × 480 mm is simply the size of the carbon-fibre sheet bought to make plates. Do not treat it as a fixed standard size. |
+| 4 × Ø6 mm holes near the centre | **Conditional requirement / recommendation** | Pattern (±12.2, ±15.7) mm, Ø6.0 mm through. For attaching/removing the Pixhawk 6X to/from its carrier: carriers are cheap and can be built in quantity; the 6X is expensive and should move easily. **Required for any Bottom Plate that may see a 6X above it.** **Recommended for any Avionics Plate that may see a 6X on a baseboard above the Avionics Plate** (not applicable if the Avionics Plate is itself the baseboard). |
+| 4 × Ø2 mm holes on Avionics Plate | **Reference convenience** | Provided for holding the standard Holybro baseboard/carrier on the Avionics Plate. Use whatever is appropriate for your flight controller or hardware; included because the program had only standard Holybro baseboards at the time. |
+| Wire pass-through cut-outs (front & rear, both plates) | **Standard concept; reference shapes** | To pass wires from the Avionics Plate to the payload and make standard-length cables possible on any frame. Reference shapes/positions: **oval/ellipse 35 × 15 mm at (0, +80)** for general wiring/connectors; **rounded rectangle 50 × 20 mm, R5 at (0, −55)** for big servo connectors that plug in right above. Shapes are "somewhat arbitrary". |
+| M3 press-fit inserts | **Recommended, not required** | Recommended for any payload-standard hole that will be **covered above** (so a nut does not have to be held underneath a mounted Avionics Plate). The reference puts inserts in the 21 holes covered by the Avionics Plate; open outer holes need none. |
+| Avionics Plate — concept | **Standard concept** | A dedicated plate designed with a payload so the student can bench-test the pair and then mount both on any drone quickly. |
+| Avionics Plate — diamond shape and size | **Reference** | Rounded 45° diamond chosen because, with the standard carrier in place, it leaves usable room left/right/top/bottom (a square does not). The 200 mm dimension (mounting holes 100 mm from centre forward/left/right/back) was arbitrary — basically just a chosen reference dimension. |
+| Vertical plate spacing | **Required spacing; reference hardware** | The Avionics Plate is held **11 mm above the Bottom Plate top face**; the spacing is required, but **how you achieve it is up to you**. The reference implementation is four press-fit threaded standoffs with bushings/sleeves at the cardinal holes. The reason 11 mm was chosen is not remembered — beyond raising the plate so electronics and wiring can pass underneath easily. |
+| Mounting hardware (standoffs, sleeves) | **Reference design** | Press-fit threaded standoffs + bushings that stay put once pressed in. Nothing fancy; a reference implementation of the spacing. |
+| Top plate reference | **Reference only** | A separate reference drawing (not part of the Fusion export supplied so far): same outline as the reference plate, with a recommended **100 mm front-to-back × 70 mm side-to-side oval** centred above the flight controller for access and plugging/unplugging. Bigger is fine; smaller is not recommended. Reference top plate sits **30 mm above the Bottom Plate** (recommended only). See §7. |
+
+## 3. Coordinate system and stack
 
 - Origin at the centre of the Bottom Plate and the Avionics Plate.
-- +X across the 380 mm width; +Y across the 480 mm depth; +Z upward from the Bottom Plate toward the Avionics Plate.
-- **Bottom Plate top surface = z 0**, bottom surface = z −3 (thickness 3).
-- **Avionics Plate** bottom = z +11, top = z +14 (thickness 3).
-- Full stack including the hex flange under the Bottom Plate: z −3.64 .. +14.00 (17.64 mm).
+- +X across the 380 mm reference width; +Y across the 480 mm reference depth; +Z upward from the Bottom Plate toward the Avionics Plate.
+- Reference Bottom Plate: top surface **z = 0**, bottom surface **z = −3** (3 mm default).
+- Reference Avionics Plate: bottom **z = +11**, top **z = +14** (11 mm spacing; 3 mm plate).
+- Full reference stack including the hex flange under the Bottom Plate: z −3.64 .. +14.00 (17.64 mm).
 
 ![Stack-up section](docs/images/assembly_elevation.png)
 
-## 3. Part A: Bottom Plate and payload interface
+## 4. Part A — Bottom Plate and payload interface
 
 ![Bottom Plate top view](docs/images/bottom_plate_top.png)
 
-| ID | Requirement | Value | Source / verification |
+| ID | Class | Value (reference geometry unless noted) | Source / verification |
 |---|---|---|---|
-| **PAY-M-001** | Bottom Plate outline | Rectangle **380 (X) × 480 (Y) mm**; sharp corners, no fillets or chamfers modelled | STEP solid `Bottom Plate`; bbox −190..190, −240..240; `test_bottom_plate_matches_step_export` |
-| **PAY-M-002** | Bottom Plate thickness | **3.00 mm**, occupying z = −3.00 .. 0.00 (top face at z = 0) | STEP solid `Bottom Plate`; above test |
-| **PAY-M-003** | Diagonal mounting grid | **41 points**: centre (0,0) plus all (±10k, ±10k) for k = 1..10 (10 mm pitch along both X and Y; 4 points per k step) | STEP cylindrical hole centres; `BottomPlateSpec.grid_points()` |
-| **PAY-M-004** | Inner 21 grid points (k = 0..5, max(\|x\|,\|y\|) ≤ 50) | Each is an **M3 press-fit nut seat**: **Ø4.2 mm** counterbore from the top face, **1.50 mm deep**, then **Ø3.0 mm** through the remaining 1.50 mm. Fitted with 21 × M3 press-fit nuts (STEP bodies named `M3 Press Fit Insert`; modeled with McMaster-Carr **95117A499**, M3 × 0.5, KF2-M3-ET style, 4.2 mm drill, 5.56 mm head, 1.5 mm height) | STEP holes; purchased part geometry from McMaster; insert solids in export |
-| **PAY-M-005** | Outer 20 grid points (k = 6..10, 60 ≤ max(\|x\|,\|y\|) ≤ 100) | Plain **Ø3.0 mm through holes** (M3 clearance) | STEP cylindrical hole centres |
-| **PAY-M-006** | Standoff holes | **4 × Ø5.4 mm through holes** at **(+100, 0), (0, +100), (−100, 0), (0, −100)** (on the X and Y axes, 100 mm from centre). Accept the 4 × McMaster-Carr **93090A646** press-fit threaded standoffs from below | STEP; standoff product 93090A646 (M3 × 0.5, 5.4 mm OD, 14 mm, open end) |
-| **PAY-M-007** | Centre hole pattern | **4 × Ø6.0 mm through holes** at **(+12.2, +15.7), (−12.2, +15.7), (+12.2, −15.7), (−12.2, −15.7)** (rectangular pattern 24.4 × 31.4 mm) | STEP solid `Bottom Plate` |
-| **PAY-M-008** | Connector cut-out — ellipse | **Ellipse 35.0 (X) × 15.0 (Y) mm**, centred at **(0, +80)**, through. Present in both Bottom Plate and Avionics Plate, aligned in plan | Present in the corrected STEP export (2026-12-25 02:31; absent from the earlier 02:16 export); bbox x −17.5..17.5, y 72.5..87.5; `test_bottom_plate_matches_step_export` |
-| **PAY-M-009** | Connector cut-out — rounded slot | **50.0 (X) × 20.0 (Y) mm, corner radius 5.0 mm**, centred at **(0, −55)** (x −25..25, y −65..−45), through. Present in both plates, aligned in plan | Corrected STEP export; `test_bottom_plate_matches_step_export` |
+| **PAY-M-001** | Reference only | Bottom Plate outline **380 (X) × 480 (Y) mm** (carbon sheet size); sharp corners, no fillets/chamfers modelled | STEP solid `Bottom Plate`; bbox −190..190, −240..240; `test_bottom_plate_matches_step_export` |
+| **PAY-M-002** | Reference / default | Bottom Plate thickness **3.00 mm** at z = −3.00..0.00 (thickness is not a standard; 3 mm is the default) | STEP solid `Bottom Plate`; above test |
+| **PAY-M-003** | **Standard** | Diagonal X-grid: **M3 holes** at all (±10k, ±10k) mm; adjacent diagonal holes are **14.142 mm** apart. Fit as many as the frame allows; no hard min/max. Reference grid: 41 points from centre (0,0) to k = ±10 (200 × 200 mm pattern) | STEP cylindrical hole centres; `BottomPlateSpec.grid_points()` |
+| **PAY-M-004** | Recommended | Inner 21 grid points (k = 0..5, up to ±50 mm): **M3 press-fit nut seat** — **Ø4.2 mm** counterbore **1.50 mm deep** from the top, then **Ø3.0 mm** through the remaining 1.50 mm. Reference inserts: 21 × McMaster-Carr **95117A499** (M3 × 0.5, 4.2 mm drill, 5.56 mm head, 1.5 mm height). Recommended for grid holes covered above; not strictly required | STEP holes; 21 `M3 Press Fit Insert` bodies in export |
+| **PAY-M-005** | **Standard** (reference implementation) | Outer 20 grid points (k = 6..10, ±60..±100 mm): plain **Ø3.0 mm through holes** for M3. Reference stops at 200 × 200 mm; a frame with room can carry more, a smaller frame fewer | STEP cylindrical hole centres |
+| **PAY-M-006** | Reference hardware | 4 × **Ø5.4 mm through holes** at (+100, 0), (0, +100), (−100, 0), (0, −100) for the press-fit threaded standoffs (McMaster-Carr **93090A646**, M3 × 0.5, 5.4 mm OD, 14 mm class, open end) used as the reference way to hold the Avionics Plate 11 mm above | STEP; standoff product names |
+| **PAY-M-007** | **Conditional requirement** | **4 × Ø6.0 mm through holes** at (±12.2, ±15.7) mm (24.4 × 31.4 mm pattern) for attaching/removing the Pixhawk 6X to/from its carrier. Required on any Bottom Plate that may see a 6X above it; recommended on any Avionics Plate that may see a 6X on a baseboard above it; not applicable if the Avionics Plate is itself the baseboard | STEP solid `Bottom Plate` and `Avionics Plate` |
+| **PAY-M-008** | Standard concept (reference shape) | Wire pass-through — **oval / ellipse 35.0 (X) × 15.0 (Y) mm** centred at **(0, +80)**, through both plates, aligned in plan. For general wiring/connectors ("anything else"); shape somewhat arbitrary | Present in corrected STEP export (02:31; absent from 02:16 export); bbox x −17.5..17.5, y 72.5..87.5 |
+| **PAY-M-009** | Standard concept (reference shape) | Wire pass-through — **rounded rectangle 50.0 (X) × 20.0 (Y) mm, corner radius 5.0 mm** centred at **(0, −55)** (x −25..25, y −65..−45), through both plates, aligned. For large servo connectors that plug in right above; shape somewhat arbitrary | Corrected STEP export; x ±25, y −65/−45, r=5 corners |
 
-## 4. Part B: Avionics Plate
+## 5. Part B — Avionics Plate
 
 ![Avionics Plate top view](docs/images/avionics_plate_top.png)
 
-| ID | Requirement | Value | Source / verification |
+| ID | Class | Value (reference geometry unless noted) | Source / verification |
 |---|---|---|---|
-| **AVP-M-001** | Outline | 45°-rotated square ("diamond") with **R5 rounded tips**. Corner arc centres at **(±100, 0), (0, ±100)**; straight edges tangent at 45°; tips reach **±105 mm** on the X/Y axes. Overall bounding box **210 × 210 mm**. (Equivalent to offsetting the 100 mm-radius diamond outward by 5 mm with round joins.) | STEP solid `Avionics Plate`; bbox −105..105 in X and Y; `test_avionics_plate_matches_step_export` |
-| **AVP-M-002** | Thickness and height | **3.00 mm**, occupying z = 11.00..14.00 in the assembly (bottom 11.00 mm above the Bottom Plate top face) | STEP; CadQuery model matches exported volume 64,086.68 mm³ (64,086.61 mm³ in Python model) |
-| **AVP-M-003** | Material / finish | **[TBC]** — not specified in the CAD files | — |
-| **AVP-M-004** | Connector cut-out — ellipse | **Ellipse 35.0 (X) × 15.0 (Y) mm**, centred at **(0, +80)**, through. Same as Bottom Plate PAY-M-008, aligned in plan | STEP; bbox x −17.5..17.5, y 72.5..87.5; area 412.3 mm² |
-| **AVP-M-005** | Connector cut-out — rounded slot | **50.0 (X) × 20.0 (Y) mm, corner radius 5.0 mm**, centred at **(0, −55)** (x −25..25, y −65..−45), through. Same as Bottom Plate PAY-M-009, aligned in plan | STEP; plane/cylinder faces; area 978.5 mm² |
-| **AVP-M-006** | Mounting holes | **4 × Ø3.0 mm through holes** at **(+100, 0), (0, +100), (−100, 0), (0, −100)** (at the corner arc centres). Attach with M3 screws through the sleeves into the four press-fit threaded standoffs (see PAY-S-002/003) | STEP; cylindrical faces r = 1.5 mm |
-| **AVP-M-007** | Centre hole pattern A | **4 × Ø6.0 mm through holes** at **(+12.2, +15.7), (−12.2, +15.7), (+12.2, −15.7), (−12.2, −15.7)** — rectangular pattern 24.4 × 31.4 mm; same positions as the 4 × Ø6.0 holes in the Bottom Plate (PAY-M-007) | STEP; cylindrical faces r = 3.0 mm |
-| **AVP-M-008** | Centre hole pattern B | **4 × Ø2.0 mm through holes** at **(+21.5, −26.0), (−21.5, −26.0), (+21.5, +32.0), (−21.5, +32.0)** — 43 mm (X) × 58 mm (Y) pattern, offset +3 mm in Y from the plate centre | STEP; cylindrical faces r = 1.0 mm |
+| **AVP-M-001** | Reference | Outline is a 45°-rotated square ("diamond") with **R5 rounded tips**, corner arc centres at **(±100, 0), (0, ±100)**, tips reaching ±105 on axes; overall bbox **210 × 210 mm**. Chosen so the standard carrier still leaves room left/right/top/bottom; the 200 mm size is arbitrary | STEP solid `Avionics Plate`; bbox ±105; `test_avionics_plate_matches_step_export` |
+| **AVP-M-002** | Required spacing / reference geometry | **3.00 mm thick**, occupying z = 11.00..14.00 in the reference assembly (bottom face 11 mm above Bottom Plate top). Spacing required; method/plate details flexible | STEP; CadQuery model volume 64,086.61 mm³ vs 64,086.68 mm³ export |
+| **AVP-M-003** | Reference / TBC | Material/finish not specified. Bottom plates typically carbon-fibre sheet (3 mm default); Avionics Plate material is not fixed by the standard | — |
+| **AVP-M-004** | Standard concept (reference shape) | Wire pass-through — **ellipse 35.0 (X) × 15.0 (Y) mm** centred at **(0, +80)**, through, aligned with Bottom Plate PAY-M-008. General wiring/connectors | STEP; area 412.3 mm² |
+| **AVP-M-005** | Standard concept (reference shape) | Wire pass-through — **rounded rectangle 50.0 (X) × 20.0 (Y) mm, R5**, centred at **(0, −55)**, through, aligned with Bottom Plate PAY-M-009. Large servo connectors | STEP; area 978.5 mm² |
+| **AVP-M-006** | Reference geometry for required spacing | **4 × Ø3.0 mm through holes** at **(+100, 0), (0, +100), (−100, 0), (0, −100)** for mounting the Avionics Plate on the four cardinal standoff/bushing positions. M3 screws go through these into the standoffs | STEP; cylindrical faces r = 1.5 mm |
+| **AVP-M-007** | **Recommended / conditional** | **4 × Ø6.0 mm through holes** at (±12.2, ±15.7) mm — same pattern as Bottom Plate PAY-M-007. Recommended where the Avionics Plate may see a 6X on a baseboard above it; not needed when the Avionics Plate itself is the baseboard/carrier | STEP; cylindrical faces r = 3.0 mm |
+| **AVP-M-008** | Reference convenience | **4 × Ø2.0 mm through holes** at (+21.5, −26.0), (−21.5, −26.0), (+21.5, +32.0), (−21.5, +32.0) — 43 × 58 mm pattern — for holding the standard Holybro baseboard on the Avionics Plate. Use whatever is appropriate for your FC/hardware | STEP; cylindrical faces r = 1.0 mm |
 
-## 5. Assembly stack and hardware
+## 6. Reference assembly stack and hardware
 
-The standard assembly stacks the two plates on four sleeves at the cardinal positions:
+![Standard assembly — top view](docs/images/assembly_top.png)
 
-| Layer / part | z range (mm) | Key dimensions | Part |
+The vertical spacing (Avionics Plate 11 mm above Bottom Plate top face) is the requirement; the hardware below is the **reference implementation** ("nothing fancy; how you get there is up to you"):
+
+| Layer / part | z range (mm) | Key dimensions | Reference part |
 |---|---:|---|---|
 | Press-fit threaded standoff (×4, below plate) | flange −3.64 .. −3.00; body to +10.55 | 5.4 mm OD body through the Ø5.4 Bottom Plate hole and sleeve bore; hex flange 6.4 mm across flats, 0.64 mm thick; M3 × 0.5 internal thread; 14 mm class length | McMaster-Carr **93090A646**, 18-8 stainless, open end |
-| Bottom Plate | −3.00 .. 0.00 | 380 × 480 × 3.00 mm; see Part A | STEP solid `Bottom Plate` |
-| Sleeve / spacer (×4) | 0.00 .. 11.00 | **OD 10.0, ID 5.5, length 11.0 mm**, at (±100, 0), (0, ±100). STEP solid names `Standoff`, `Standoff2`, `Standoff3`, `Standoff4` | STEP; volume 602.60 mm³ each; `spacer_sleeve()` |
-| Avionics Plate | 11.00 .. 14.00 | 3.00 mm thick; see Part B | STEP solid `Avionics Plate` |
-| Implied M3 screws (×4, not in export) | from top face z = 14.00 down into standoff | M3 through the 4 × Ø3.0 Avionics Plate mounting holes into the 93090A646 threads; **length/washers [TBC]** | Geometry implies them; not modelled in the export |
-| M3 press-fit inserts (×21) | in the 21 inner grid seats | McMaster-Carr **95117A499** or equivalent: M3 × 0.5, 4.2 mm drill, 1.5 mm min panel, 5.56 mm head; 20 bodies inside Part6 + 1 placed as product 95117A499 | STEP: 21 `M3 Press Fit Insert` bodies |
+| Bottom Plate | −3.00 .. 0.00 | 380 × 480 × 3.00 mm reference plate | STEP solid `Bottom Plate` |
+| Sleeve / bushing (×4) | 0.00 .. 11.00 | **OD 10.0, ID 5.5, length 11.0 mm**, at (±100, 0), (0, ±100). STEP names `Standoff`..`Standoff4` | STEP; volume 602.60 mm³ each |
+| Avionics Plate | 11.00 .. 14.00 | 3.00 mm thick reference plate | STEP solid `Avionics Plate` |
+| Implied M3 screws (×4, not in export) | from top face z = 14.00 into standoff | M3 through the Avionics Plate mounting holes into the 93090A646 threads; length/washers not specified | Implied by geometry |
+| M3 press-fit inserts (×21) | in the 21 covered inner grid seats | Reference: McMaster-Carr **95117A499** (M3 × 0.5, 4.2 mm drill, 1.5 mm min panel, 5.56 mm head) | STEP: 21 `M3 Press Fit Insert` bodies |
 
-| ID | Requirement | Value | Source / verification |
+| ID | Class | Value | Source / verification |
 |---|---|---|---|
-| **PAY-S-001** | Sleeve / spacer | **4 ×** sleeve at the four cardinal positions (±100, 0), (0, ±100): **OD 10.0 mm, ID 5.5 mm, length 11.0 mm**, occupying z = 0..11 between the plates. STEP solid names `Standoff` / `Standoff2` / `Standoff3` / `Standoff4` | STEP; volume 602.60 mm³ each; `spacer_sleeve()` |
-| **PAY-S-002** | Press-fit threaded standoff | 4 × **McMaster-Carr 93090A646** press-fit threaded standoff, M3 × 0.5, 18-8 stainless, 5.4 mm OD, 14 mm long, open end. In the export: 5.4 mm body passes through the Ø5.4 Bottom Plate hole and the sleeve bore; hex flange (6.4 mm across flats, 0.64 mm thick) sits under the Bottom Plate at z −3.64..−3.00; body top at z = 10.55 | STEP product `93090A646_Press-Fit Threaded Standoffs`; McMaster listing; `standoff_simplified()` |
-| **PAY-S-003** | Plate spacing / Avionics Plate mounting | Avionics Plate bottom face at **z = 11.00** (11 mm above Bottom Plate top face); mounted at the four cardinal positions, **Ø3.0 mounting holes** in the Avionics Plate aligned with the standoff axes. M3 screws down through the Avionics Plate into the standoffs are **implied** by the geometry but **not modelled** in the export | STEP; AVP-M-006; `standoff_simplified()` / `spacer_sleeve()` |
-| **PAY-S-004** | M3 press-fit nuts | 21 × M3 press-fit nut (McMaster-Carr **95117A499** or equivalent: M3 × 0.5, 4.2 mm drill, 1.5 mm minimum panel, 5.56 mm head) in the 21 inner grid seats (PAY-M-004); visible only when the Avionics Plate is removed | STEP: 21 `M3 Press Fit Insert` bodies (20 inside Part6 + 1 placed as product 95117A499) |
+| **PAY-S-001** | Reference hardware | 4 sleeves at the four cardinal positions: **OD 10.0 mm, ID 5.5 mm, length 11.0 mm**, occupying z = 0..11 | STEP; volume 602.60 mm³ each; `spacer_sleeve()` |
+| **PAY-S-002** | Reference hardware | 4 × **McMaster-Carr 93090A646** press-fit threaded standoffs: M3 × 0.5, 5.4 mm OD, 14 mm class, open end; hex flange under Bottom Plate; body top z = 10.55 | STEP product; McMaster listing; `standoff_simplified()` |
+| **PAY-S-003** | **Required spacing** (reference hardware) | Avionics Plate bottom face at **z = 11.00**, 11 mm above Bottom Plate top face, mounted at the four cardinal positions. Spacing is required; hardware is up to the implementer. M3 screws through Avionics Plate into standoffs are implied but not modelled | STEP; AVP-M-006; `standoff_simplified()` / `spacer_sleeve()` |
+| **PAY-S-004** | Recommended | 21 × M3 press-fit nuts in the inner grid seats (PAY-M-004). Recommended for any grid hole covered above; not required | STEP: 21 `M3 Press Fit Insert` bodies |
 
-## 6. Material, finish, tolerances
+### The 11 mm spacing
 
-**[TBC]** — not specified in the CAD files. No material, finish, tolerance, or manufacturing process was assigned in the geometry. Any 3D-print/CNC/laser process and material choice for the Bottom Plate, Avionics Plate, or sleeves is an open decision for the current HawkWorks team, to be recorded as an ADR.
+The creator does not remember why **11 mm** specifically was chosen. The stated intent is simply to hold the Avionics Plate **above the Bottom Plate so electronics and wiring can pass underneath easily**. One clue in the reference hardware: 11 mm gap + 3 mm plate = **14 mm**, the same length class as the McMaster 93090A646 standoff (14 mm) — suggestive, but not confirmed. This is recorded as open history; 11 mm is the documented reference spacing.
 
-## 7. Versioning and change control
+## 7. Top plate reference (drawing not yet supplied)
 
-- `v1.0` (2026-12-25): first published version, derived from the designer's corrected Fusion 360 export (02:31). Combines the earlier draft-1 payload side (`PAY-*`) and avionics plate side (`AVP-*`) into one document with the shared stack.
-- The source of truth is the STEP file in `source/`; if a verified correction or revision is needed, update `standard.md`, `cad/src/viterbo_payload_standard/dims.py`, and the tests together, bump the version, and record what changed and why.
-- `draft-0` / `draft-1`: short-lived setup drafts from earlier the same day (placeholder skeletons and separately split payload/avionics plate specs).
+The creator describes a separate **top plate reference drawing** that is not part of the Fusion 360 assembly supplied so far:
 
-## 8. Open items
+- Same outline as the reference plate (TBC whether that means the rounded diamond; confirm from the drawing).
+- Recommended **100 mm front-to-back × 70 mm side-to-side oval**, centred above the flight controller, for reaching the FC and plugging/unplugging connectors. Bigger is fine; smaller is not recommended.
+- Reference top plate sits **30 mm above the Bottom Plate** — recommended only.
+- Status: **reference only**; not a requirement. Drawing/export still to be added to this repository.
 
-1. What material/process were the Bottom Plate, Avionics Plate, and sleeves intended to be made from? (3 mm plates with 380 × 480 footprint suggest printed, laser-cut, or machined — not recorded.)
-2. What connectors pass through the **ellipse at (0, +80)** and the **rounded slot at (0, −55)**? Which face of each plate do they exit, and are both cut-outs meant for the same connectors?
-3. What do the 4 × Ø6.0 mm holes at (±12.2, ±15.7) mount (present in both plates), and what do the Avionics Plate 4 × Ø2.0 holes at (±21.5, −26) / (±21.5, +32) mount?
-4. Are the 21 M3 insert points intended for payload mounting with the Avionics Plate removed, or for another purpose?
-5. Why is the Avionics Plate a 45° diamond of this exact size (210 mm tip-to-tip, arc centres at 100 mm)?
-6. What screw lengths (and washers?) are required for the implied M3 screws through the Avionics Plate into the 93090A646 standoffs?
-7. How does the Bottom Plate attach to the HW-610 / HW-620 / HW-630 airframe? No airframe mounting points other than the grid/standoff/centre patterns are present in the exported assembly.
-8. Were the sleeve/spacer bodies (`Standoff`..`Standoff4`, OD 10 × ID 5.5 × 11) printed, purchased, or modelling aids?
-9. Is there any electrical function on the Avionics Plate (grounding, copper, shielding), or is it purely mechanical? The STEP export contains no material/electrical properties.
-10. Does the Avionics Plate carry the Pixhawk 6X directly, or via the unfinished KiCad carrier PCB described in the `avionics-plate` repo? The exported plate shows no carrier-specific footprint beyond the hole patterns above — confirm what those mount.
-11. Physical hardware checks: confirm plate thickness, hole positions, cut-outs, and both connector cut-outs against real parts.
+## 8. Material, finish, tolerances
+
+- Bottom plates are typically **carbon-fibre sheet**; **3 mm** is the default thickness but plate thickness is not part of the standard.
+- All other materials, finishes, tolerances, and manufacturing processes are **[TBC]** — not specified in the CAD files or the creator's notes so far. Record choices for current builds as an ADR.
+
+## 9. Versioning and change control
+
+- `v1.1` (2026-12-25): added designer's design intent; classified each item as Standard / Conditional / Recommended / Reference; added top plate reference description; documented 11 mm spacing intent. No geometry changes.
+- `v1.0` (2026-12-25): first published version, derived from the designer's corrected Fusion 360 export (02:31); Bottom Plate side and Avionics Plate side combined into this single document.
+- The source of truth for reference geometry is the STEP file in `source/`; update `standard.md`, `cad/src/viterbo_payload_standard/dims.py`, and tests together if a verified correction arises, bump the version, and record what changed and why.
+
+## 10. Open items
+
+1. **11 mm spacing rationale** — unknown; only the general "raise the plate so electronics pass under" intent and the 14 mm standoff coincidence above.
+2. **"The spacing would be required"** — confirm this means the 11 mm vertical spacing (and how strongly the 200 mm reference hole spacing / 100 mm cardinal radius is required). Current reading: vertical spacing is required; hardware is flexible.
+3. **Top plate reference drawing** — not yet supplied; add it and record its exact outline, oval size, thickness, and mounting method. Confirm whether it is purely a reference drawing or part of the standard.
+4. **Pixhawk 6X carrier variant** — four Holybro Pixhawk 6X units with standard carriers were bought; exact carrier version TBC.
+5. **4 × Ø6 mm holes — exact hardware interaction** — confirm whether they are clearance/tool-access holes for removing the 6X from its carrier or pass-through for fasteners; current wording follows the creator: "for attaching/removing the 6X to the carrier".
+6. **Materials and tolerances** — Avionics Plate and top plate materials, ply/orientation if carbon, finish, tolerances, and manufacturing method TBC.
+7. **Screw lengths/washers** for the M3 screws through the Avionics Plate into the 93090A646 standoffs.
+8. **Airframe attachment** — how the Bottom Plate attaches to HW-610 / HW-620 / HW-630 is not shown in the supplied assembly.
+9. **Electric/functional requirements** on the plates (grounding/copper/shielding) — not specified.
+10. **Physical check** — compare reference geometry against real plates/hardware when available.

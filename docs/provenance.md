@@ -21,9 +21,13 @@ An earlier export at 02:16 on 2026-12-25 lacked the **two connector cut-outs in 
 - Purchased parts appearing in the export were confirmed against McMaster-Carr listings: **93090A646** (Press-Fit Threaded Standoffs, M3 × 0.5, 5.4 mm OD, 14 mm, open end, 18-8 stainless) and **95117A499** (Press-Fit Nut for Soft Metal and Plastic, M3 × 0.5, 4.2 mm drill, 1.5 mm min panel, 5.56 mm head, 1.5 mm height).
 - Avionics Plate feature extraction: 31 faces (10 planes, 20 cylinders, 1 BSpline surface forming the ellipse wall). Outline planar edges at 45° tangent to R5 arcs centred at (±100, 0), (0, ±100), bbox ±105. Cut-outs: ellipse bbox x −17.5..17.5, y 72.5..87.5 (35 × 15 centred (0,80)); rounded slot planes x ±25, y −65/−45 with r=5 cylinders at (±20,−60),(±20,−50) (50 × 20 R5 centred (0,−55)). Holes: r=1.5 at (±100,0),(0,±100); r=3.0 at (±12.2,±15.7); r=1.0 at (±21.5,−26) and (±21.5,+32).
 
+## Design intent clarification
+
+On 2026-12-25 the creator (Jon Fortney) also supplied the design reasoning and clarified which parts of the reference assembly are normative requirements and which are reference implementation (see `standard.md` §1–2 and `docs/status.md`): the core requirement is M3 holes on an X-pattern 10 mm grid (14.142 mm diagonal pitch) with as many holes as fit; the standard is flight-controller agnostic; 380 × 480 × 3 mm is the carbon-sheet reference size/default; the 4 × Ø6 holes, 4 × Ø2 holes, connector cut-outs, M3 inserts, diamond Avionics Plate, 11 mm spacing, and reference hardware each have the roles recorded in `standard.md`. A separate top plate reference drawing was described (same outline, 100 × 70 mm oval above the FC, 30 mm above the bottom plate) but has not been supplied to the repository yet.
+
 ## Notes
 
-- The exported CAD does not specify material, finish, tolerances, or manufacturing process — these remain open items (see `standard.md` §8 and `docs/status.md`).
+- The exported CAD does not specify material, finish, tolerances, or manufacturing process — these remain open items (see `standard.md` §8/§10 and `docs/status.md`).
 - Physical hardware has not been measured against the CAD model.
 
 ## Repository history

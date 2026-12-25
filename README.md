@@ -4,6 +4,8 @@
 
 The third-year HW-6XX project (which produced **HW-610**, **HW-620**, and **HW-630**) introduced the new **payload standard**. It covers the payload interface (**Bottom Plate**) and the **Avionics Plate** that mounts above it as one integrated assembly — the Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware. The Avionics Plate is part of the payload standard, not a separate standard.
 
+The standard is **flight-controller agnostic** (it does not require a Pixhawk 6X), although the reference design was built around the well-documented Holybro Pixhawk 6X. The Fusion assembly is the **reference design**: the actual required rule is the M3 X-pattern on a 10 mm grid, with plate sizes, cut-out shapes, and mounting hardware mostly reference choices. See [What is actually required vs reference](standard.md#2-what-is-actually-required-normative-vs-reference).
+
 This repository is the home for the payload standard. It contains:
 
 1. the **specification** — [`standard.md`](standard.md): Part A (Bottom Plate / payload interface), Part B (Avionics Plate), and the shared stack/hardware;
@@ -28,9 +30,11 @@ The **corrected 02:31 export** includes the two connector cut-outs in the **Bott
 
 ### Where to read the requirements
 
+- **[What is actually required vs reference](standard.md#2-what-is-actually-required-normative-vs-reference)**
 - **[Part A — Bottom Plate / payload interface](standard.md#part-a-bottom-plate-and-payload-interface)** (`PAY-M-001..009`)
 - **[Part B — Avionics Plate](standard.md#part-b-avionics-plate)** (`AVP-M-001..008`)
-- **[Shared assembly stack and hardware](standard.md#assembly-stack-and-hardware)** (`PAY-S-001..004`)
+- **[Reference assembly stack and hardware](standard.md#6-reference-assembly-stack-and-hardware)** (`PAY-S-001..004`)
+- **[Top plate reference](standard.md#7-top-plate-reference-drawing-not-yet-supplied)** — reference-only drawing described by the creator; not in the supplied Fusion export yet
 
 ## Quick downloads (generated from the Python CAD)
 

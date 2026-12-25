@@ -1,5 +1,20 @@
 # Changelog
 
+## [v1.1] — 2026-12-25
+
+- Added the creator's design intent (year-1 payload-team origin, year-3 systems engineering motivation, FC-agnostic standard, Holybro Pixhawk 6X reference context).
+- Classified every requirement as Standard / Conditional requirement / Recommended / Reference:
+  - Core standard is M3 holes in an X-pattern on a 10 mm grid (14.142 mm diagonal spacing), as many holes as fit the frame; no hard min/max; reference stops at 200 × 200 mm (41 points).
+  - Bottom Plate 380 × 480 × 3 mm is reference only (carbon sheet size; 3 mm default thickness, not part of the standard).
+  - 4 × Ø6 mm holes: for attaching/removing the Pixhawk 6X to its carrier — required on bottom plates that may see a 6X above; recommended on Avionics Plate when a 6X sits on a baseboard above it.
+  - 4 × Ø2 mm holes: reference convenience for the standard Holybro baseboard; use whatever fits your FC.
+  - Connector cut-outs: oval for general wiring/connectors, rounded rectangle for large servo connectors; wire pass-through from Avionics Plate to payload; shapes somewhat arbitrary.
+  - M3 press-fit inserts: recommended for grid holes covered above; reference puts them in the 21 holes under the Avionics Plate.
+  - Avionics Plate diamond: chosen so the standard carrier leaves room around it; 200 mm size arbitrary.
+  - 11 mm vertical spacing: required to allow electronics/wiring underneath; reference hardware (press-fit standoffs + bushings) is one way to achieve it; why 11 mm specifically is forgotten.
+- Recorded the separate **top plate reference** described by the creator (not yet supplied as a drawing): recommended 100 × 70 mm oval above the FC, reference top plate 30 mm above bottom plate.
+- No geometry/CAD changes.
+
 ## [v1.0] — 2026-12-25
 
 - First published version of the Payload Standard, derived from the designer's original Fusion 360 export (corrected 02:31):
