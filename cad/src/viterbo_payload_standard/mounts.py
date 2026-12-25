@@ -1,4 +1,4 @@
-"""Helpers for designing payload mounts that bolt to the recovered standard."""
+"""Helpers for designing payload mounts that bolt to the standard."""
 
 from __future__ import annotations
 

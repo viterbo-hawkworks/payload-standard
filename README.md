@@ -1,30 +1,36 @@
-# HawkWorks Payload Standard
+# HawkWorks Payload & Avionics Plate Standards
 
-**Status: RECOVERED from the Fusion 360 export (corrected 2026-12-25 02:31). Draft for review — not yet independently verified against physical hardware or by the original team.**
+**Status:** Published from the designer's original Fusion 360 files (corrected export, 2026-12-25 02:31). The `.step`, `.f3z`, and `.zip` in `source/` are the untouched design files.
 
-The third-year HW-6XX project introduced a new **payload standard** for **HW-610**, **HW-620**, and **HW-630**. The original Fusion 360 design was supplied by Jon Fortney on 2026-12-25 and is archived untouched in [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/). This repository now contains:
+The third-year HW-6XX project (which produced **HW-610**, **HW-620**, and **HW-630**) introduced two things together: a **payload standard** and an **avionics plate standard**. They are two sides of the same coin — designed as one assembly, normally used together, and supplied together by their creator in the Fusion 360 model named *"Viterbo Payload Standard"*. This repository is their single home.
 
-1. the **recovered dimensions and requirements** ([`standard.md`](standard.md)),
-2. **schematic drawings** ([`docs/images/`](docs/images/)),
-3. a **parametric Python CAD package** ([`cad/`](cad/)) that reproduces the geometry and helps students/AI generate custom payload mounts,
-4. **downloadable exports** ([`exports/`](exports/)) — STEP/STL files, an assembly, and a CSV of the mounting points.
+It contains:
 
-![Recovered assembly — top view](docs/images/assembly_top.png)
+1. the **combined specification** — [`standard.md`](standard.md): Part A (Bottom Plate / payload interface), Part B (Avionics Plate), and the shared stack/hardware;
+2. **schematic drawings** in [`docs/images/`](docs/images/);
+3. the **parametric Python CAD package** in [`cad/`](cad/) that reproduces both plates and helps students/AI generate custom payload mounts;
+4. **downloadable exports** in [`exports/`](exports/) — STEP/STL files, a named assembly, and a CSV of all 41 mounting points;
+5. the **original Fusion 360 export** (`.step`, `.f3z`, `.zip`) in [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/).
 
-## What the recovered assembly contains
+![Standard assembly — top view](docs/images/assembly_top.png)
 
-The Fusion assembly is named **Viterbo Payload Standard** and has four kinds of geometry:
+## The two sides of the coin
 
-| Part | What it is |
-|---|---|
-| **Bottom Plate** | 380 × 480 × 3 mm rectangular plate at z = −3..0. Carries the **41-point diagonal mounting grid** (21 inner M3 press-fit nut seats + 20 outer Ø3.0 holes), four Ø5.4 standoff holes on the ±100 axes, four Ø6 centre holes, and the two connector cut-outs (ellipse and rounded slot). |
-| **Avionics Plate** | Rounded 45° diamond (210 mm tip-to-tip, R5 tips), 3 mm thick, at z = 11..14. Carries the same two connector cut-outs plus mounting holes and two hole patterns. Detailed requirements are in [`avionics-plate-standard`](https://github.com/viterbo-hawkworks/avionics-plate-standard/blob/main/standard.md). |
-| **Spacers / sleeves** (4×) | OD 10, ID 5.5, length 11 mm, on the four cardinal standoff positions — set the 11 mm gap between the plates. |
-| **Hardware** | 4× McMaster-Carr **93090A646** press-fit threaded standoffs (M3 × 0.5, 5.4 mm OD, 14 mm class) from below the Bottom Plate; 21× McMaster-Carr **95117A499** M3 press-fit nuts in the inner grid seats. |
+| Side | Part | What it is |
+|---|---|---|
+| **Payload interface** (Part A) | **Bottom Plate** | 380 × 480 × 3 mm plate at z = −3..0 carrying the **41-point diagonal mounting grid** (21 inner M3 press-fit nut seats + 20 outer Ø3.0 holes), four Ø5.4 standoff holes on the ±100 axes, four Ø6 centre holes, and the two connector cut-outs. |
+| **Avionics plate** (Part B) | **Avionics Plate** | Rounded 45° diamond (210 mm tip-to-tip, R5 tips), 3 mm thick, at z = 11..14. Carries the same two connector cut-outs aligned in plan, four Ø3 mounting holes, a 4 × Ø6 hole pattern and a 4 × Ø2 hole pattern. |
+| **Shared stack** | 4 × sleeves, 4 × standoffs, 21 × inserts | Sleeves OD 10 / ID 5.5 × 11 mm at (±100, 0), (0, ±100) set the 11 mm gap; 4 × McMaster-Carr **93090A646** press-fit threaded standoffs (M3 × 0.5, 5.4 mm OD, 14 mm class) from below; 21 × McMaster-Carr **95117A499** M3 press-fit nuts in the inner grid seats. |
 
-The **corrected 02:31 export** added the two connector cut-outs to the Bottom Plate (they were already in the Avionics Plate):
+The **corrected 02:31 export** includes the two connector cut-outs in the **Bottom Plate** (matching the ones in the Avionics Plate, aligned in plan):
 - **Ellipse 35 × 15 mm** centred at **(0, +80)**
-- **Rounded slot 50 × 20 mm, R5** centred at **(0, −55)**
+- **Rounded slot 50 × 20 mm, R5 corners** centred at **(0, −55)**
+
+### Where to read the requirements
+
+- **[Part A — Bottom Plate / payload interface](standard.md#part-a-bottom-plate-and-payload-interface)** (`PAY-M-001..009`)
+- **[Part B — Avionics Plate](standard.md#part-b-avionics-plate)** (`AVP-M-001..008`)
+- **[Shared assembly stack and hardware](standard.md#assembly-stack-and-hardware)** (`PAY-S-001..004`)
 
 ## Quick downloads (generated from the Python CAD)
 
@@ -32,7 +38,7 @@ The **corrected 02:31 export** added the two connector cut-outs to the Bottom Pl
 |---|---|
 | [`exports/bottom_plate.step`](exports/bottom_plate.step) / [`.stl`](exports/bottom_plate.stl) | Corrected Bottom Plate |
 | [`exports/avionics_plate.step`](exports/avionics_plate.step) / [`.stl`](exports/avionics_plate.stl) | Avionics Plate |
-| [`exports/spacer_sleeve.step`](exports/spacer_sleeve.step) | Sleeve/spacer OD 10 / ID 5.5 × 11 |
+| [`exports/spacer_sleeve.step`](exports/spacer_sleeve.step) | Sleeve/spacer OD 10 / ID 5.5 × 11 mm |
 | [`exports/viterbo_payload_standard_assembly.step`](exports/viterbo_payload_standard_assembly.step) | Full named assembly |
 | [`exports/standard_points.csv`](exports/standard_points.csv) | All 41 grid mounting points (label, kind, x, y) |
 | [`exports/examples/example_payload_puck.step`](exports/examples/example_payload_puck.step) | Example custom payload mount |
@@ -44,15 +50,15 @@ For computer-science students and AI agents: you do **not** need to redraw the s
 ```powershell
 cd cad
 python -m pip install -e .
-python -m viterbo_payload_standard info          # recovered dimensions
+python -m viterbo_payload_standard info                  # print dimensions
 python -m viterbo_payload_standard points --kind hole   # the 20 exposed outer M3 holes
-python examples/make_example_mount.py          # example payload puck
+python examples/make_example_mount.py                  # example payload puck
 ```
 
 ```python
 from viterbo_payload_standard import standard_points, mount_plate, export_step, export_stl
 
-holes = standard_points("hole")   # 20 exposed outer points: (60..100, ±60..±100)
+holes = standard_points("hole")   # 20 exposed outer points: (±60..±100, ±60..±100)
 puck = mount_plate(
     circle_diameter=40, thickness=5, center=(80, 80),
     mount_points=[(80, 80)],
@@ -63,24 +69,27 @@ export_step(puck, "puck.step")
 
 - Read [`cad/README.md`](cad/README.md) for the API and coordinate system.
 - Read [`cad/AGENTS.md`](cad/AGENTS.md) (also [`cad/CLAUDE.md`](cad/CLAUDE.md)) before letting an AI agent modify the CAD.
-- `python -m pytest -q` inside `cad/` checks the Python model against volumes/bboxes from the Fusion export.
+- `python -m pytest -q` inside `cad/` checks the Python model against volumes/bboxes from the original Fusion 360 export.
 
 ## Repository contents
 
 | Path | Contents |
 |---|---|
-| [`standard.md`](standard.md) | Recovered payload interface requirements (Bottom Plate, grid, stack, hardware) |
-| [`docs/images/`](docs/images/) | Schematic top views and stack-up section |
-| [`docs/provenance.md`](docs/provenance.md) | Sources and reliability of the recovered data |
-| [`docs/recovery-plan.md`](docs/recovery-plan.md) | What was recovered and what is still open |
+| [`standard.md`](standard.md) | Combined specification: Bottom Plate, Avionics Plate, stack and hardware |
+| [`docs/images/`](docs/images/) | Schematic top views (Bottom Plate, Avionics Plate, assembly) and stack-up section |
+| [`docs/provenance.md`](docs/provenance.md) | Source files and extraction notes |
+| [`docs/status.md`](docs/status.md) | What is complete, what is still open, and questions for the team |
 | [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/) | Untouched original `.step`, `.f3z`, `.zip` exports + checksums |
 | [`cad/`](cad/) | CadQuery package `viterbo_payload_standard` + tests + example |
 | [`exports/`](exports/) | Generated STEP/STL/CSV files ready to download |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
+## Repository history
+
+The payload side and avionics plate side were briefly split across two repos (`payload-standard` and `avionics-plate-standard`) when the org was first set up on 2026-12-25. They were consolidated here as `avionics-standards` the same day because they are one design and are used together; the former `avionics-plate-standard` repo is archived with a redirect note. Requirement IDs (`PAY-*` and `AVP-*`) were kept unchanged.
+
 ## Related repositories
 
-- [`avionics-plate-standard`](https://github.com/viterbo-hawkworks/avionics-plate-standard) — recovered Avionics Plate requirements (companion standard)
-- [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the unfinished KiCad carrier PCB (separate, still unrecovered)
+- [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the **unfinished KiCad carrier PCB** (a separate PCB project; its KiCad files have not been uploaded yet — the mechanical plates above come from the original Fusion 360 files)
 - [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — aircraft built to these standards
 - [HawkWorks Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context

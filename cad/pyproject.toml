@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "viterbo-payload-standard"
 version = "0.1.0"
-description = "Parametric CadQuery models and payload-mount helpers for the recovered Viterbo HawkWorks Payload Standard"
+description = "Parametric CadQuery models and payload-mount helpers for the Viterbo HawkWorks Payload & Avionics Plate Standard"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["cadquery>=2.4"]

@@ -41,7 +41,7 @@ def test_standard_points_filters():
         standard_points("nonsense")
 
 
-def test_bottom_plate_matches_recovered_export():
+def test_bottom_plate_matches_step_export():
     # Reference volume from the corrected STEP export (solid "Bottom Plate", 02:31)
     plate = bottom_plate()
     v = plate.val()
@@ -55,7 +55,7 @@ def test_bottom_plate_matches_recovered_export():
     assert v.Volume() == pytest.approx(541330.29, rel=2e-5)
 
 
-def test_avionics_plate_matches_recovered_export():
+def test_avionics_plate_matches_step_export():
     # Reference volume from the STEP export (solid "Avionics Plate")
     plate = avionics_plate()
     v = plate.val()

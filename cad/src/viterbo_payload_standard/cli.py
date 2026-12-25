@@ -33,7 +33,7 @@ def _write_points_csv(path: Path) -> None:
 def cmd_info(_args) -> int:
     bp = DEFAULT_BOTTOM_PLATE
     ap = DEFAULT_AVIONICS_PLATE
-    print("Viterbo HawkWorks Payload Standard - recovered geometry (mm)")
+    print("Viterbo HawkWorks Payload & Avionics Plate Standard - geometry (mm)")
     print("Coordinate system: origin at plate centre, +Z up toward Avionics Plate")
     print()
     print("Bottom Plate:")
@@ -103,11 +103,11 @@ def cmd_build(args) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="viterbo-payload",
-        description="Parametric CAD for the recovered Viterbo HawkWorks Payload Standard.",
+        description="Parametric CAD for the Viterbo HawkWorks Payload & Avionics Plate Standard.",
     )
     sub = p.add_subparsers(dest="command", required=True)
 
-    info = sub.add_parser("info", help="Print recovered dimensions summary")
+    info = sub.add_parser("info", help="Print dimensions summary")
     info.set_defaults(func=cmd_info)
 
     pts = sub.add_parser("points", help="List Bottom Plate mounting points (CSV)")

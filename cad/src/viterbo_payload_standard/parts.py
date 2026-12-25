@@ -1,4 +1,4 @@
-"""Parametric CadQuery models of the recovered Viterbo Payload Standard plates."""
+"""Parametric CadQuery models of the Viterbo Payload Standard plates."""
 
 from __future__ import annotations
 
@@ -282,7 +282,7 @@ def build_assembly(
     avionics_spec: AvionicsPlateSpec | None = None,
     stack: StackSpec | None = None,
 ) -> cq.Assembly:
-    """Assembly of the recovered Viterbo Payload Standard (plates + hardware)."""
+    """Assembly of the Viterbo Payload Standard (plates + hardware)."""
     bp = bottom_spec or DEFAULT_BOTTOM_PLATE
     ap = avionics_spec or DEFAULT_AVIONICS_PLATE
     st = stack or DEFAULT_STACK

@@ -1,4 +1,4 @@
-"""Generate documentation schematic figures for the recovered standard.
+"""Generate documentation schematic figures for the standard.
 
 Run from cad/ (needs matplotlib and shapely, which ship with many CadQuery installs):
 
@@ -159,7 +159,7 @@ def fig_assembly_top():
     for x, y in BP.standoff_points():
         ax.add_patch(Circle((x, y), ST.sleeve_od / 2, facecolor="none", edgecolor="#1f5fa8", lw=2.0, zorder=20))
         ax.add_patch(Circle((x, y), ST.sleeve_id / 2, facecolor="none", edgecolor="#1f5fa8", lw=0.8, ls="--", zorder=20))
-    setup_axes(ax, "Recovered assembly — top view (Avionics Plate shown semi-transparent)", "Exploded in Z for clarity: Bottom Plate at z = -3..0, sleeves 0..11, Avionics Plate 11..14.")
+    setup_axes(ax, "assembly — top view (Avionics Plate shown semi-transparent)", "Exploded in Z for clarity: Bottom Plate at z = -3..0, sleeves 0..11, Avionics Plate 11..14.")
     ax.set_xlim(-230, 280)
     ax.set_ylim(-275, 295)
     notes = [

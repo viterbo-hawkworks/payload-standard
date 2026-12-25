@@ -1,7 +1,7 @@
-"""Parametric Python CAD for the recovered Viterbo HawkWorks Payload Standard.
+"""Parametric Python CAD for the Viterbo HawkWorks Payload & Avionics Plate Standard.
 
 See README.md and AGENTS.md in this package directory, and ../.. /standard.md
-for the recovered specification.
+for the standard.
 """
 
 from .dims import (

@@ -1,17 +1,13 @@
 # Changelog
 
-## [draft-1] — 2026-12-25
+## [v1.0] — 2026-12-25
 
-- Recovered full geometry from the corrected Fusion 360 export (02:31) — original `.step`, `.f3z`, `.zip` archived under `source/fusion-export-2026-12-25/`.
-- Wrote recovered requirements into `standard.md`:
-  - Bottom Plate 380 × 480 × 3 mm with 41-point diagonal grid (21 inner M3 press-fit nut seats, 20 outer Ø3.0 holes), 4 × Ø5.4 standoff holes, 4 × Ø6.0 centre holes, and two connector cut-outs (ellipse 35 × 15 at (0,+80); rounded slot 50 × 20 R5 at (0,−55)).
-  - Sleeve/spacer OD 10 / ID 5.5 × 11 at four cardinal positions; McMaster 93090A646 standoffs; McMaster 95117A499 M3 press-fit nuts.
-- Added CadQuery package `cad/` (`viterbo_payload_standard`) with parametric parts, point/mount helpers, tests, example payload puck.
-- Added schematic drawings under `docs/images/` and generated exports under `exports/`.
-- Corrected export adds the two connector cut-outs to the Bottom Plate (the 02:16 export lacked them).
-
-## [draft-0] — 2026-12-25
-
-- Repository created as a recovery stub.
-- Added skeleton `standard.md`, recovery plan, provenance.
-- No requirements recovered yet.
+- First published combined version, derived from the designer's original Fusion 360 export (corrected 02:31):
+  - **Bottom Plate:** 380 × 480 × 3 mm; 41-point diagonal mounting grid (21 inner M3 press-fit nut seats Ø4.2 × 1.5 deep + Ø3.0 through; 20 outer Ø3.0 holes); 4 × Ø5.4 standoff holes; 4 × Ø6.0 centre holes; connector cut-outs ellipse 35 × 15 at (0,+80) and rounded slot 50 × 20 R5 at (0,−55).
+  - **Avionics Plate:** rounded 45° diamond, 210 × 210 mm bounding box, R5 tips centred at (±100,0),(0,±100), 3 mm thick at z = 11..14; 4 × Ø3.0 mounting holes; same two connector cut-outs; 4 × Ø6.0 holes at (±12.2, ±15.7); 4 × Ø2.0 holes at (±21.5, −26) and (±21.5, +32).
+  - **Stack and hardware:** 4 sleeves OD 10 / ID 5.5 × 11 at the cardinal positions; 4 × McMaster-Carr 93090A646 press-fit threaded standoffs; 21 × McMaster-Carr 95117A499 M3 press-fit nuts.
+- Combined the payload and avionics plate specs into one repository and one `standard.md`; renamed the repo to `avionics-standards`; archived the former `avionics-plate-standard` repo with a redirect note. Requirement IDs (`PAY-*`, `AVP-*`) kept unchanged.
+- Added CadQuery package `cad/` (`viterbo_payload_standard`) with parametric parts, point/mount helpers, tests and example payload puck.
+- Added schematic drawings under `docs/images/`, original exports under `source/fusion-export-2026-12-25/`, and generated STEP/STL/CSV exports under `exports/`.
+- Corrected 02:31 export includes the two connector cut-outs in the Bottom Plate (the earlier 02:16 export lacked them).
+- Earlier same-day setup drafts: separate `payload-standard` and `avionics-plate-standard` repos with initial `draft-0` skeletons and `draft-1` geometry docs.

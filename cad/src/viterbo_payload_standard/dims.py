@@ -1,4 +1,4 @@
-"""Recovered dimensions, in millimetres, from the corrected Fusion 360 export
+"""Dimensions in millimetres from the designer's original Fusion 360 export
 "Viterbo Payload Standard.step" (exported 2026-12-25 02:31). That export added
 the two connector cut-outs to the Bottom Plate; the earlier 02:16 export did not
 have them.
@@ -163,7 +163,7 @@ class AvionicsPlateSpec:
 class StackSpec:
     """Vertical stack and the hardware pieces that set it.
 
-    Values follow the recovered model, with the simplified hardware geometry
+    Values follow the source model, with the simplified hardware geometry
     used by the Python CAD assembly (cosmetic threads are not modelled).
 
     Hardware from the model:

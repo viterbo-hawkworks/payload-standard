@@ -1,8 +1,8 @@
-# Parametric CAD — Viterbo HawkWorks Payload Standard
+# Parametric CAD — Viterbo HawkWorks Payload & Avionics Plate Standard
 
-Python (CadQuery) models for the **recovered Viterbo Payload Standard**: the Bottom Plate, the Avionics Plate, the sleeve spacers, and simplified envelopes of the purchased standoffs and M3 press-fit nuts. It also includes helpers for making **custom payload mounts** that bolt to the standard's mounting grid.
+Python (CadQuery) models for the **Viterbo Payload Standard**: the Bottom Plate, the Avionics Plate, the sleeve spacers, and simplified envelopes of the purchased standoffs and M3 press-fit nuts. It also includes helpers for making **custom payload mounts** that bolt to the standard's mounting grid.
 
-This package is the executable companion to [`../standard.md`](../standard.md) and [`https://github.com/viterbo-hawkworks/avionics-plate-standard/blob/main/standard.md`](https://github.com/viterbo-hawkworks/avionics-plate-standard/blob/main/standard.md). The geometry was reconstructed from the corrected Fusion 360 export of 2026-12-25 (the export that includes the two connector holes in the Bottom Plate).
+This package is the executable companion to [`../standard.md`](../standard.md). The geometry comes from the designer's original Fusion 360 export, corrected 2026-12-25 02:31 (the export that includes the two connector holes in the Bottom Plate).
 
 ## Install
 
@@ -19,7 +19,7 @@ Without installing, you can run from `cad/` with `$env:PYTHONPATH="src"` (PowerS
 ## Quick start
 
 ```powershell
-viterbo-payload info                    # print recovered dimensions
+viterbo-payload info                    # print dimensions
 viterbo-payload build --out exports     # STEP/STL files + assembly + points CSV
 viterbo-payload points --kind hole --out hole_points.csv
 python examples/make_example_mount.py   # example custom payload puck
@@ -70,7 +70,7 @@ For a rectangle or polygon mount, see `mount_plate(...)` in [`src/viterbo_payloa
 | `press_fit_insert_simplified()` | Simplified envelope of 21 × McMaster-Carr **95117A499** M3 press-fit nuts. Threads not modelled. |
 | `build_assembly()` | Full `cadquery.Assembly` with plates, 4 sleeves, 4 standoffs, 21 inserts. |
 
-Exact recovered coordinates and defaults live in [`src/viterbo_payload_standard/dims.py`](src/viterbo_payload_standard/dims.py).
+Exact coordinates and defaults live in [`src/viterbo_payload_standard/dims.py`](src/viterbo_payload_standard/dims.py).
 
 ### Coordinate system
 
