@@ -1,5 +1,13 @@
 # Changelog
 
+## Pixhawk 6X reference layer in viewer — 2026-12-25
+
+- Brought the Pixhawk 6X reference model into the payload-standard viewer from [`viterbo-hawkworks/pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference):
+  - New `models/pixhawk6x_reference.glb` derived from `pixhawk6x_basev2a.glb` (official Holybro 6X REV8 + Standard Baseboard v2A RC08) by `tools/prepare_pixhawk6x_reference_glb.py`: rotated +90° about Y, shifted so the module mounting pattern aligns with the Avionics Plate Ø6 holes and the baseboard sits above the plate; side bracket detached.
+  - `viewer.json` gains the optional **Pixhawk 6X reference** group with separate module and baseboard layers, which lift with the Avionics Plate in Explode; inspector cards added for module and baseboard parts; page text credits official CAD and notes placement is illustrative, not a fit check.
+  - Rebuilt `docs/index.html` and `exports/payload-standard-viewer.html` (8.86 MB); refreshed `docs/images/viewer-hero.png` with the 6X mounted and exploded.
+  - Documented the 6X layer, provenance and Holybro CAD rights note in `docs/viewer.md` and README.
+
 ## 3D viewer — 2026-12-25
 
 - Added a 3D viewer using the shared **FortneyManufacturingLLC/hardware-viewer**:

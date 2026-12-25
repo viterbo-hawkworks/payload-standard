@@ -13,12 +13,24 @@
     ],
     "kicker": "HAWKWORKS / PAYLOAD STANDARD",
     "heading_html": "Payload <span>Standard</span> in 3D",
-    "lead_html": "The reference assembly from the original Fusion 360 files: <strong>Bottom Plate</strong>, <strong>Avionics Plate</strong>, four sleeves, four press-fit standoffs and 21 M3 inserts. Drag to orbit, click a part for its details, and use <strong>Explode Avionics Plate</strong> to lift the plate off the stack.",
+    "lead_html": "The reference assembly from the original Fusion 360 files: <strong>Bottom Plate</strong>, <strong>Avionics Plate</strong>, four sleeves, four press-fit standoffs and 21 M3 inserts. The optional <strong>Pixhawk 6X reference</strong> layer shows the official Holybro 6X module + Standard Baseboard sitting on the Avionics Plate. Drag to orbit, click parts for details, and use <strong>Explode Avionics Plate</strong> to lift the plate and 6X off the stack.",
     "specs": [
-      { "label": "Grid", "value": "M3 · 10 mm X-pattern" },
-      { "label": "Stack", "value": "11 mm gap · z 0..14 mm" },
-      { "label": "Avionics Plate", "value": "210 × 210 × 3 mm diamond" },
-      { "label": "Bottom Plate", "value": "380 × 480 × 3 mm reference" }
+      {
+        "label": "Grid",
+        "value": "M3 · 10 mm X-pattern"
+      },
+      {
+        "label": "Stack",
+        "value": "11 mm gap · z 0..14 mm"
+      },
+      {
+        "label": "Avionics Plate",
+        "value": "210 × 210 × 3 mm diamond"
+      },
+      {
+        "label": "Bottom Plate",
+        "value": "380 × 480 × 3 mm reference"
+      }
     ],
     "hints": [
       "Drag to orbit",
@@ -26,7 +38,7 @@
       "Click a part to inspect"
     ],
     "mark_html": "HawkWorks <span class=\"sep\">/</span> Viterbo University",
-    "note_html": "Built from the build123d model of the original Fusion 360 export. Hardware envelopes are simplified (threads are not modelled). Reference design only — verify against hardware before fabrication. Avionics Plate material is whatever you want to make it from. Files, spec and SRS: <code>github.com/viterbo-hawkworks/payload-standard</code>.",
+    "note_html": "Built from the build123d model of the original Fusion 360 export. Hardware envelopes are simplified (threads are not modelled). Reference design only — verify against hardware before fabrication. Avionics Plate material is whatever you want to make it from. The Pixhawk 6X / Standard Baseboard v2A model is the official Holybro CAD converted in <code>viterbo-hawkworks/pixhawk-6x-reference</code> and shown for context only; its placement on the Avionics Plate is illustrative, not a fit check, and it is not affiliated with or endorsed by Holybro. Files, spec and SRS: <code>github.com/viterbo-hawkworks/payload-standard</code>.",
     "labels": {
       "count_noun": "parts visible",
       "show_all": "Show all",
@@ -124,6 +136,45 @@
           "solo": true
         }
       ]
+    },
+    {
+      "id": "pixhawk",
+      "title": "Pixhawk 6X reference",
+      "badge": "optional · official CAD",
+      "items": [
+        {
+          "id": "pixhawk6x_module",
+          "label": "Pixhawk 6X module (REV8)",
+          "tag": "reference · official CAD",
+          "tag_style": "navy",
+          "meta": [
+            "Official Holybro Pixhawk 6X REV8 module, shown for context only — not required by the Payload Standard.",
+            "Rotated 90° so its mounting pattern lines up with the Avionics Plate Ø6 access holes; lifts with the Avionics Plate in Explode."
+          ],
+          "dockline": "36 × 29 mm PCB · 38.8 × 31.8 × 14.6 mm case · 4× Ø2.0 mm grounded holes",
+          "glb": "models/pixhawk6x_reference.glb",
+          "node": "pixhawk6x_module",
+          "default": true,
+          "solo": true,
+          "explode": 1.0
+        },
+        {
+          "id": "pixhawk6x_baseboard",
+          "label": "Pixhawk Standard Baseboard v2A (RC08)",
+          "tag": "reference · official CAD",
+          "tag_style": "silver",
+          "meta": [
+            "Official Holybro Standard Baseboard v2A RC08 (from viterbo-hawkworks/pixhawk-6x-reference), shown for context only.",
+            "Sits on the Avionics Plate for illustration; exact baseboard mounting holes, standoffs and bracket are not verified against the plate."
+          ],
+          "dockline": "92.3 × 40.2 mm reference CAD · PAB X1 100-pin + X2 50-pin · 4× Ø2.0 mm mounting holes on the 6X module",
+          "glb": "models/pixhawk6x_reference.glb",
+          "node": "pab_baseboard_v2a",
+          "default": true,
+          "solo": true,
+          "explode": 1.0
+        }
+      ]
     }
   ],
   "explode": {
@@ -145,13 +196,31 @@
       "badge": "plate",
       "description": "Reference carbon-fibre bottom plate. Payloads bolt directly into the M3 X-grid — there are no payload standoffs. The 380 × 480 mm size is the carbon sheet used for the reference plate, not a fixed standard size, and 3 mm is only the default thickness.",
       "fields": [
-        { "label": "Grid", "value": "41 holes: (0,0) + (±10k, ±10k) for k = 1..10" },
-        { "label": "Inner seats", "value": "21 × Ø4.2 mm × 1.5 mm deep + Ø3.0 mm through" },
-        { "label": "Outer holes", "value": "20 × Ø3.0 mm through" },
-        { "label": "Carrier access", "value": "4 × Ø6.0 mm at (±12.2, ±15.7) mm" },
-        { "label": "Wire cut-outs", "value": "Oval 35 × 15 at (0, +80); rounded slot 50 × 20 R5 at (0, −55)" }
+        {
+          "label": "Grid",
+          "value": "41 holes: (0,0) + (±10k, ±10k) for k = 1..10"
+        },
+        {
+          "label": "Inner seats",
+          "value": "21 × Ø4.2 mm × 1.5 mm deep + Ø3.0 mm through"
+        },
+        {
+          "label": "Outer holes",
+          "value": "20 × Ø3.0 mm through"
+        },
+        {
+          "label": "Carrier access",
+          "value": "4 × Ø6.0 mm at (±12.2, ±15.7) mm"
+        },
+        {
+          "label": "Wire cut-outs",
+          "value": "Oval 35 × 15 at (0, +80); rounded slot 50 × 20 R5 at (0, −55)"
+        }
       ],
-      "link": { "label": "Payload Standard spec", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+      "link": {
+        "label": "Payload Standard spec",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md"
+      }
     },
     "avionics_plate": {
       "title": "Avionics Plate",
@@ -159,13 +228,31 @@
       "badge": "plate",
       "description": "Dedicated plate built with a payload and its electronics. The reference shape is a rounded diamond so the standard carrier keeps room left, right, front and back. Material is whatever you want to make the plate from. Use Explode to lift it off the sleeve and standoff stack.",
       "fields": [
-        { "label": "Outline", "value": "45° diamond, R5 tips, bbox 210 × 210 mm" },
-        { "label": "Mounting holes", "value": "4 × Ø3.0 mm at (+100,0), (0,+100), (−100,0), (0,−100)" },
-        { "label": "Access holes", "value": "4 × Ø6.0 mm at (±12.2, ±15.7) mm" },
-        { "label": "Baseboard holes", "value": "4 × Ø2.0 mm at (±21.5, −26) and (±21.5, +32)" },
-        { "label": "Spacing", "value": "bottom face 11 mm above Bottom Plate top" }
+        {
+          "label": "Outline",
+          "value": "45° diamond, R5 tips, bbox 210 × 210 mm"
+        },
+        {
+          "label": "Mounting holes",
+          "value": "4 × Ø3.0 mm at (+100,0), (0,+100), (−100,0), (0,−100)"
+        },
+        {
+          "label": "Access holes",
+          "value": "4 × Ø6.0 mm at (±12.2, ±15.7) mm"
+        },
+        {
+          "label": "Baseboard holes",
+          "value": "4 × Ø2.0 mm at (±21.5, −26) and (±21.5, +32)"
+        },
+        {
+          "label": "Spacing",
+          "value": "bottom face 11 mm above Bottom Plate top"
+        }
       ],
-      "link": { "label": "Avionics section", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+      "link": {
+        "label": "Avionics section",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md"
+      }
     },
     "sleeves": {
       "title": "Sleeves / spacers ×4",
@@ -173,11 +260,23 @@
       "badge": "hardware",
       "description": "Four sleeves at the cardinal positions set the required 11 mm gap between the Bottom Plate top face and the Avionics Plate bottom face. Spacing is required; the sleeves and press-fit standoffs are the reference way to achieve it.",
       "fields": [
-        { "label": "Quantity", "value": "4 (at ±100 mm on X and Y axes)" },
-        { "label": "Size", "value": "OD 10.0 mm · ID 5.5 mm · length 11.0 mm" },
-        { "label": "Height", "value": "z = 0..11 mm in the assembly" }
+        {
+          "label": "Quantity",
+          "value": "4 (at ±100 mm on X and Y axes)"
+        },
+        {
+          "label": "Size",
+          "value": "OD 10.0 mm · ID 5.5 mm · length 11.0 mm"
+        },
+        {
+          "label": "Height",
+          "value": "z = 0..11 mm in the assembly"
+        }
       ],
-      "link": { "label": "Stack and hardware", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+      "link": {
+        "label": "Stack and hardware",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md"
+      }
     },
     "standoffs": {
       "title": "Press-fit threaded standoffs ×4",
@@ -185,12 +284,27 @@
       "badge": "hardware",
       "description": "Four 18-8 stainless press-fit threaded standoffs sit through the Bottom Plate's Ø5.4 mm cardinal holes from below, with the hex flange under the plate. Their bodies run inside the sleeves; M3 screws through the Avionics Plate thread into them. Simplified envelope — threads are not modelled.",
       "fields": [
-        { "label": "Part", "value": "McMaster-Carr 93090A646" },
-        { "label": "Body", "value": "Ø5.4 mm OD · 14 mm class length" },
-        { "label": "Flange", "value": "6.4 mm across flats · 0.64 mm thick" },
-        { "label": "Thread", "value": "M3 × 0.5 (modelled as 3 mm bore)" }
+        {
+          "label": "Part",
+          "value": "McMaster-Carr 93090A646"
+        },
+        {
+          "label": "Body",
+          "value": "Ø5.4 mm OD · 14 mm class length"
+        },
+        {
+          "label": "Flange",
+          "value": "6.4 mm across flats · 0.64 mm thick"
+        },
+        {
+          "label": "Thread",
+          "value": "M3 × 0.5 (modelled as 3 mm bore)"
+        }
       ],
-      "link": { "label": "Reference stack", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+      "link": {
+        "label": "Reference stack",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md"
+      }
     },
     "m3_inserts": {
       "title": "M3 press-fit inserts ×21",
@@ -198,11 +312,179 @@
       "badge": "hardware",
       "description": "The 21 inner X-grid points (k = 0..5) sit under the Avionics Plate. The reference puts M3 press-fit nuts in them so you do not have to hold a loose nut underneath a mounted plate. Recommended rather than required; simplified envelope — threads are not modelled.",
       "fields": [
-        { "label": "Quantity", "value": "21 (centre + 4 points at each k = 1..5)" },
-        { "label": "Reference part", "value": "McMaster-Carr 95117A499" },
-        { "label": "Seat", "value": "Ø4.2 mm × 1.5 mm deep from top, Ø3.0 mm through" }
+        {
+          "label": "Quantity",
+          "value": "21 (centre + 4 points at each k = 1..5)"
+        },
+        {
+          "label": "Reference part",
+          "value": "McMaster-Carr 95117A499"
+        },
+        {
+          "label": "Seat",
+          "value": "Ø4.2 mm × 1.5 mm deep from top, Ø3.0 mm through"
+        }
       ],
-      "link": { "label": "Grid and inserts", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+      "link": {
+        "label": "Grid and inserts",
+        "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md"
+      }
+    },
+    "module_case": {
+      "title": "Pixhawk 6X module housing",
+      "subtitle": "Official Holybro REV8 CAD — metal case and corner screws",
+      "badge": "6X module",
+      "description": "Metal module housing from the official REV8 assembly, with four silver corner screws. Overall module case envelope 38.8 × 31.8 mm, about 14.6 mm tall. Shown for context only; the Payload Standard does not require a Pixhawk 6X.",
+      "fields": [
+        {
+          "label": "Envelope",
+          "value": "38.8 × 31.8 mm · 14.6 mm high"
+        },
+        {
+          "label": "Module PCB",
+          "value": "36.00 × 29.00 mm, R2.30"
+        },
+        {
+          "label": "Source",
+          "value": "Official Holybro REV8 CAD via pixhawk-6x-reference"
+        }
+      ],
+      "link": {
+        "label": "Pixhawk 6X reference",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pixhawk-6x.md"
+      }
+    },
+    "module_pcb": {
+      "title": "Pixhawk 6X module PCB",
+      "subtitle": "36.00 × 29.00 mm, R2.30 corners",
+      "badge": "6X module",
+      "description": "The module's underside PCB sits 3.00 mm above the baseboard on the DF40 PAB link. Its four Ø2.00 mm grounded mounting holes sit at (±15.70, ±12.20) mm from the PCB centre. With the 90° rotation applied here, that pattern lines up with the Avionics Plate's 4 × Ø6.0 mm access holes.",
+      "fields": [
+        {
+          "label": "Outline",
+          "value": "36.00 × 29.00 mm, R2.30"
+        },
+        {
+          "label": "Mounting holes",
+          "value": "4× Ø2.00 on 31.40 × 24.40 mm, tied to GND"
+        },
+        {
+          "label": "PAB spacing",
+          "value": "3.00 mm board-to-board"
+        }
+      ],
+      "link": {
+        "label": "PAB mechanical placement",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#3-mechanical-placement-on-the-carrier"
+      }
+    },
+    "module_pab_plugs": {
+      "title": "PAB X1 / X2 plugs (module side)",
+      "subtitle": "Hirose DF40 plugs — highlighted gold",
+      "badge": "6X module",
+      "description": "Module-side DF40 plugs: X1 100-pin DF40C-100DP-0.4V(51) and X2 50-pin DF40C-50DP-0.4V(51). They mate with the baseboard receptacles across the 3.00 mm gap.",
+      "fields": [
+        {
+          "label": "X1",
+          "value": "100-pin DF40C-100DP-0.4V(51)"
+        },
+        {
+          "label": "X2",
+          "value": "50-pin DF40C-50DP-0.4V(51)"
+        },
+        {
+          "label": "Mated spacing",
+          "value": "3.00 mm"
+        }
+      ],
+      "link": {
+        "label": "PAB connectors",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/pab-interface.md#2-connectors"
+      }
+    },
+    "module_details": {
+      "title": "Pixhawk 6X internals and small parts",
+      "subtitle": "Official REV8 geometry, HawkWorks colours",
+      "badge": "6X module",
+      "description": "Internal shields/boards, card sockets and small SMD parts from the official REV8 CAD. Most are hidden inside the housing. Colours are HawkWorks' own; the STEP carries no usable colour data.",
+      "fields": [
+        {
+          "label": "Colours",
+          "value": "HawkWorks palette"
+        },
+        {
+          "label": "Visibility",
+          "value": "Mostly hidden by the housing"
+        }
+      ],
+      "link": {
+        "label": "Pixhawk 6X reference",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/README.md"
+      }
+    },
+    "baseboard_case": {
+      "title": "Pixhawk Standard Baseboard v2A housing (RC08)",
+      "subtitle": "Official top shell, bottom shell and front block",
+      "badge": "baseboard",
+      "description": "Carrier housing from the official RC08 assembly: the top shell forms the recessed bay where the 6X module seats and the cut-outs for the external ports; the bottom shell closes the underside and the front block sits at one end. The long side bracket was omitted in this viewer.",
+      "fields": [
+        {
+          "label": "Baseboard model",
+          "value": "Pixhawk Standard Baseboard v2A, RC08"
+        },
+        {
+          "label": "Footprint in this CAD",
+          "value": "92.3 × 40.2 mm"
+        },
+        {
+          "label": "Top shell height",
+          "value": "12.7 mm above PCB datum"
+        }
+      ],
+      "link": {
+        "label": "Baseboard reference",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/viewer.md"
+      }
+    },
+    "baseboard_pcb": {
+      "title": "Baseboard main PCB",
+      "subtitle": "Official RC08 carrier PCB",
+      "badge": "baseboard",
+      "description": "The carrier PCB from the official RC08 assembly, visible around the module bay. It carries the PAB receptacles, connectors and baseboard circuitry described in the Pixhawk 6X reference repo.",
+      "fields": [
+        {
+          "label": "Outline in this CAD",
+          "value": "78 × 37 mm"
+        },
+        {
+          "label": "Copper / stackup",
+          "value": "Not represented in this viewer"
+        }
+      ],
+      "link": {
+        "label": "Carrier design notes",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/carrier-design.md"
+      }
+    },
+    "baseboard_ports": {
+      "title": "Baseboard ports + internal PCBA",
+      "subtitle": "PAB receptacles and external connectors",
+      "badge": "baseboard",
+      "description": "Connector / PCBA assembly from the official RC08 CAD, including the PAB receptacles in the module bay and the external ports around the housing. Simplified for the web viewer.",
+      "fields": [
+        {
+          "label": "Contains",
+          "value": "PAB receptacles, port connectors, PCBA"
+        },
+        {
+          "label": "Source",
+          "value": "Official Holybro RC08 assembly via pixhawk-6x-reference"
+        }
+      ],
+      "link": {
+        "label": "Reference repo",
+        "url": "https://github.com/viterbo-hawkworks/pixhawk-6x-reference"
+      }
     }
   },
   "build": {

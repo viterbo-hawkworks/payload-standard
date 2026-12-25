@@ -51,7 +51,7 @@ Full dimensions, IDs and notes: [`standard.md`](standard.md). For formal require
 
 [![HawkWorks Payload Standard 3D viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/payload-standard/)
 
-The interactive viewer from the shared [FortneyMFG hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) is live at **<https://viterbo-hawkworks.github.io/payload-standard/>**, with a self-contained offline copy at [`exports/payload-standard-viewer.html`](exports/payload-standard-viewer.html). It shows the reference assembly in 3D with layer toggles, an **Explode Avionics Plate** slider, click-to-inspect details, and PNG/share/export controls. See [`docs/viewer.md`](docs/viewer.md).
+The interactive viewer from the shared [FortneyMFG hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) is live at **<https://viterbo-hawkworks.github.io/payload-standard/>**, with a self-contained offline copy at [`exports/payload-standard-viewer.html`](exports/payload-standard-viewer.html). It shows the reference assembly in 3D with layer toggles, an **Explode Avionics Plate** slider, click-to-inspect details, PNG/share controls, and an optional **Pixhawk 6X reference** layer with the official Holybro 6X module + Standard Baseboard v2A from [`pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference) sitting on the Avionics Plate (illustrative placement, not a fit check). See [`docs/viewer.md`](docs/viewer.md).
 
 ## Grab the files
 
@@ -101,6 +101,7 @@ standard.md                 Full specification: dimensions, required vs referenc
 source/                     Original Fusion 360 .step / .f3z / .zip + SHA-256 checksums
 cad/                        build123d package, tests, example mount, hero render script
 models/payload_standard.glb 3D model for the shared FortneyMFG hardware viewer
+models/pixhawk6x_reference.glb Pixhawk 6X + baseboard reference layer (from pixhawk-6x-reference)
 viewer.json                 Viewer manifest (layers, explode, inspector cards, page text)
 docs/index.html             Built single-file 3D viewer (GitHub Pages)
 exports/                    Generated STEP/STL files, assembly, standard_points.csv, offline viewer HTML
@@ -111,7 +112,8 @@ docs/provenance.md          Where the files came from and how the numbers were c
 .github/workflows/srs.yml   CI check: runs the engineering-standards SRS validator
 .github/workflows/pages.yml CI/deploy: builds and publishes the 3D viewer to GitHub Pages
 docs/images/                Hero render, viewer screenshot and schematic diagrams
-tools/generate_viewer_model.py   GLB generator for the viewer
+tools/generate_viewer_model.py   GLB generator for the payload standard
+tools/prepare_pixhawk6x_reference_glb.py  Transforms the 6X reference GLB for the viewer
 CHANGELOG.md                Version history
 ```
 
@@ -123,6 +125,7 @@ The idea is simple: build a payload, build an Avionics Plate to go with it if ne
 
 ## Related
 
+- [`pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference) — Pixhawk 6X / PAB carrier reference and the source of the 6X model shown in the optional viewer layer
 - [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — unfinished KiCad carrier PCB (KiCad files not uploaded yet)
 - [`hw-610`](https://github.com/viterbo-hawkworks/hw-610) · [`hw-620`](https://github.com/viterbo-hawkworks/hw-620) · [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft
 - [`hawkworks-handbook`](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program history, naming and fleet register
