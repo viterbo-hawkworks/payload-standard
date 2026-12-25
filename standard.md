@@ -1,76 +1,71 @@
-# HawkWorks Payload Standard — draft 0 (recovery skeleton)
+# HawkWorks Payload Standard — recovered specification
 
-- **Document status:** DRAFT — skeleton only, no requirements recovered
-- **Version:** none ratified (placeholder: `draft-0`)
+- **Document status:** DRAFT for review — recovered from the Fusion 360 export, not yet verified against hardware or reviewed by the original team
+- **Version:** `draft-1` (2026-12-25; supersedes `draft-0` placeholder)
+- **Source of truth:** [`source/fusion-export-2026-12-25/Viterbo Payload Standard.step`](source/fusion-export-2026-12-25/Viterbo Payload Standard.step) (corrected export, 2026-12-25 02:31)
+- **Executable model:** [`cad/`](cad/) (CadQuery)
 - **Introduced by:** third-year HW-6XX project (HW-610 / HW-620 / HW-630)
-- **Date started:** 2026-12-25
 
-> **Warning:** This is a list of questions, not a standard. Every section below is to be recovered and verified before any version is tagged. Do not treat headings or examples as requirements.
+![Bottom Plate top view](docs/images/bottom_plate_top.png)
 
-## 1. Purpose and scope
+## 1. Scope
 
-To be recovered. Expected scope: defines how a payload mechanically and electrically attaches to, and exchanges data with, a HawkWorks aircraft; introduced with HW-610/620/630. Whether it was intended to apply to other airframes is **TBC**.
+This document records the recovered geometry of the **Viterbo Payload Standard** assembly. The assembly defines the payload mounting interface (the **Bottom Plate** and its mounting grid) and carries the **Avionics Plate** above it. The Avionics Plate's own requirements are in the companion [HawkWorks Avionics Plate Standard](https://github.com/viterbo-hawkworks/avionics-plate-standard/blob/main/standard.md).
 
-## 2. Conformance language
+All dimensions are in millimetres and were extracted from the corrected Fusion 360 STEP export. Unless marked **[TBC]**, values are direct measurements of the exported geometry.
 
-Once requirements exist, this document will state what MUST / SHOULD / MAY means for a payload or aircraft claiming conformance. No conformance claim is currently possible.
+## 2. Coordinate system and stack
 
-## 3. Definitions
+- Origin at the centre of the Bottom Plate and the Avionics Plate.
+- +X across the 380 mm width; +Y across the 480 mm depth; +Z upward from the Bottom Plate toward the Avionics Plate.
+- **Bottom Plate top surface = z 0**, bottom surface = z −3 (thickness 3).
+- **Avionics Plate** bottom = z +11, top = z +14 (thickness 3), per the corrected export.
+- Full stack including the hex flange under the Bottom Plate: z −3.64 .. +14.00 (17.64 mm).
 
-To be recovered: payload, payload bay, mounting interface, etc.
+![Stack-up section](docs/images/assembly_elevation.png)
 
-## 4. What the standard must define
+## 3. Requirements
 
-The original standard is assumed to have covered the areas below. Each row lists what needs to be found or reconstructed; none of it is known yet.
+### 3.1 Bottom Plate
 
-| Area | What must be specified | Status |
-|---|---|---|
-| Mechanical mounting | Interface plate/pattern, hole sizes and spacing, tolerances, fastener/insert type, orientation, retention | TBC |
-| Envelope and mass | Allowed payload size/envelope, mass limit, centre-of-gravity limits, prop/landing-gear clearance | TBC |
-| Electrical power | Voltage rail(s), current limits, connector type and pinout, polarity, protection/fusing | TBC |
-| Data and communications | Protocol(s), physical connector, pinout, data rate, message format, addressing | TBC |
-| Environmental | Operating limits, ingress protection, vibration, temperature | TBC |
-| Marking and documentation | Labels, serialization, required payload documentation | TBC |
-| Verification | Inspections, fit checks, electrical checks, flight-test acceptance criteria | TBC |
+| ID | Requirement | Value | Source / verification |
+|---|---|---|---|
+| **PAY-M-001** | Bottom Plate outline | Rectangle **380 (X) × 480 (Y) mm**; sharp corners, no fillets or chamfers modelled | STEP solid `Bottom Plate`; bbox −190..190, −240..240; `test_bottom_plate_matches_recovered_export` |
+| **PAY-M-002** | Bottom Plate thickness | **3.00 mm**, occupying z = −3.00 .. 0.00 (top face at z = 0) | STEP solid `Bottom Plate`; above test |
+| **PAY-M-003** | Diagonal mounting grid | **41 points**: centre (0,0) plus all (±10k, ±10k) for k = 1..10 (10 mm pitch along both X and Y; 4 points per k step) | STEP cylindrical hole centres; `BottomPlateSpec.grid_points()` |
+| **PAY-M-004** | Inner 21 grid points (k = 0..5, max(\|x\|,\|y\|) ≤ 50) | Each is an **M3 press-fit nut seat**: **Ø4.2 mm** counterbore from the top face, **1.50 mm deep**, then **Ø3.0 mm** through the remaining 1.50 mm. Fitted with 21 × M3 press-fit nuts (STEP bodies named `M3 Press Fit Insert`; modelled with McMaster-Carr **95117A499**, M3 × 0.5, KF2-M3-ET style, 4.2 mm drill, 5.56 mm head, 1.5 mm height) | STEP holes; purchased part geometry from McMaster; insert solids in export |
+| **PAY-M-005** | Outer 20 grid points (k = 6..10, 60 ≤ max(\|x\|,\|y\|) ≤ 100) | Plain **Ø3.0 mm through holes** (M3 clearance) | STEP cylindrical hole centres |
+| **PAY-M-006** | Standoff holes | **4 × Ø5.4 mm through holes** at **(+100, 0), (0, +100), (−100, 0), (0, −100)** (on the X and Y axes, 100 mm from centre). Accept the 4 × McMaster-Carr **93090A646** press-fit threaded standoffs from below | STEP; standoff product 93090A646 (M3 × 0.5, 5.4 mm OD, 14 mm, open end) |
+| **PAY-M-007** | Centre hole pattern | **4 × Ø6.0 mm through holes** at **(+12.2, +15.7), (−12.2, +15.7), (+12.2, −15.7), (−12.2, −15.7)** (rectangular pattern 24.4 × 31.4 mm) | STEP solid `Bottom Plate` |
+| **PAY-M-008** | Connector cut-out — ellipse | **Ellipse 35.0 (X) × 15.0 (Y) mm**, centred at **(0, +80)**, through. Present in both Bottom Plate and Avionics Plate, aligned in plan | Corrected STEP export only (added 2026-12-25 02:31); bbox x −17.5..17.5, y 72.5..87.5; `test_bottom_plate_matches_recovered_export` |
+| **PAY-M-009** | Connector cut-out — rounded slot | **50.0 (X) × 20.0 (Y) mm, corner radius 5.0 mm**, centred at **(0, −55)** (x −25..25, y −65..−45), through. Present in both plates, aligned in plan | Corrected STEP export; `test_bottom_plate_matches_recovered_export` |
 
-### 4.1 Mechanical interface — questions to answer
+### 3.2 Plate stack and hardware
 
-- Is there a standard mounting plate or hole pattern? Drawing number? Dimensions?
-- Which fasteners and inserts are required (screw size, thread, material)?
-- Where may the payload sit relative to the aircraft (above/below/inside, fore/aft limits)?
-- How is the payload retained and released or removed for service?
-- Are there access or connector-clearance requirements?
+| ID | Requirement | Value | Source / verification |
+|---|---|---|---|
+| **PAY-S-001** | Sleeve / spacer | **4 ×** sleeve at the four cardinal positions (±100, 0), (0, ±100): **OD 10.0 mm, ID 5.5 mm, length 11.0 mm**, occupying z = 0..11 between the plates. STEP solid names `Standoff` / `Standoff2` / `Standoff3` / `Standoff4` | STEP; volume 602.60 mm³ each; `spacer_sleeve()` |
+| **PAY-S-002** | Press-fit threaded standoff | 4 × **McMaster-Carr 93090A646** press-fit threaded standoff, M3 × 0.5, 18-8 stainless, 5.4 mm OD, 14 mm long, open end. In the export: 5.4 mm body passes through the Ø5.4 Bottom Plate hole and the sleeve bore; hex flange (6.4 mm across flats, 0.64 mm thick) sits under the Bottom Plate at z −3.64..−3.00; body top at z = 10.55 | STEP product `93090A646_Press-Fit Threaded Standoffs`; McMaster listing; `standoff_simplified()` |
+| **PAY-S-003** | Plate spacing / Avionics Plate mounting | Avionics Plate bottom face at **z = 11.00** (11 mm above Bottom Plate top face); mounted at the four cardinal positions, **Ø3.0 mounting holes** in the Avionics Plate aligned with the standoff axes. M3 screws down through the Avionics Plate into the standoffs are **implied** by the geometry but **not modelled** in the export | STEP; see [Avionics Plate Standard](https://github.com/viterbo-hawkworks/avionics-plate-standard/blob/main/standard.md) |
+| **PAY-S-004** | M3 press-fit nuts | 21 × M3 press-fit nut (McMaster-Carr **95117A499** or equivalent: M3 × 0.5, 4.2 mm drill, 1.5 mm minimum panel, 5.56 mm head) in the 21 inner seats (PAY-M-004); visible only when the Avionics Plate is removed | STEP: 21 `M3 Press Fit Insert` bodies (20 inside Part6 + 1 placed as product 95117A499) |
 
-### 4.2 Electrical interface — questions to answer
+### 3.3 Material, finish, tolerances
 
-- What power rails are made available to the payload, at what voltage and maximum current?
-- What connector(s) are used, and what is the pinout?
-- Is power switched or fused, and from which battery/regulator?
-- What grounding or isolation rules apply?
+**[TBC]** — not recorded in the export or accompanying files. No material, finish, tolerance, or manufacturing process was assigned in the geometry. Any 3D-print/CNC/laser process and material choice for the Bottom Plate, Avionics Plate, or sleeves is an open decision for the current HawkWorks team, to be recorded as an ADR.
 
-### 4.3 Data / communications interface — questions to answer
+## 4. Versioning and change control
 
-- What buses or signals are exposed to the payload (serial, CAN, I2C, PWM, Ethernet, etc.)?
-- Which connector and pins carry them? What are the electrical levels and data rates?
-- Is the protocol custom, MAVLink, or something else? Where is the message/command definition kept?
+- `draft-0` (2026-12-25): placeholder skeleton, no content.
+- `draft-1` (2026-12-25): recovered from corrected Fusion 360 export (02:31), adding the two Bottom Plate connector cut-outs.
+- Proposed: once reviewed against physical hardware/team feedback, tag the first ratified `v1.0`; record subsequent dimension changes with a new version and compatibility notes.
 
-### 4.4 Environmental and operational limits
+## 5. Open questions
 
-To be recovered: weather/wind limits, temperature range, vibration, IP rating if any, flight envelope constraints on payloads.
-
-### 4.5 Marking, documentation, and verification
-
-To be recovered: payload identification/labelling, documentation requirements, fit and function checks before flight, acceptance sign-off.
-
-## 5. Versioning and change control
-
-Once the recovered content is agreed, proposed approach:
-
-- Tag a Git release (`v1.0`) for each ratified version of the standard; the text of `standard.md` on that tag is the normative version.
-- Record changes in [`CHANGELOG.md`](../CHANGELOG.md).
-- Substantive changes to a ratified version should record who approved them and why (an ADR or issue link).
-- Do not silently change dimensions or pinouts after aircraft have been built; issue a new version and record compatibility.
-
-## 6. Open questions
-
-See [`docs/recovery-plan.md`](../docs/recovery-plan.md) and the program [open questions](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/open-questions.md).
+1. What material/process were the Bottom Plate, Avionics Plate, and sleeves intended to be made from? (3 mm plates with 380 × 480 footprint suggest printed, laser-cut, or machined — not recorded.)
+2. What do the 4 × Ø6.0 mm holes at (±12.2, ±15.7) mount, and what do the Avionics Plate 4 × Ø6 / 4 × Ø2 patterns mount?
+3. Why are the 21 M3 insert points placed under the Avionics Plate? Are they intended for payload mounting with the Avionics Plate removed, or for another purpose?
+4. Which connectors pass through the two cut-outs (ellipse at (0, +80) and rounded slot at (0, −55))?
+5. What screw lengths are required for the implied M3 screws through the Avionics Plate into the 93090A646 standoffs?
+6. How does the Bottom Plate attach to the HW-610 / HW-620 / HW-630 airframe? No airframe mounting points other than the grid/standoff/centre patterns are present in the exported assembly.
+7. Were the sleeve/spacer bodies (`Standoff`..`Standoff4`, OD 10 × ID 5.5 × 11) printed, purchased, or modelling aids?
+8. Physical hardware checks: confirm plate thickness, hole positions and the corrected connector cut-outs against real parts.
