@@ -6,10 +6,11 @@ Holybro's official pixhawk6x-REV8-basev2-A-rc08.stp). See
 https://github.com/viterbo-hawkworks/pixhawk-6x-reference for provenance and rights notes.
 
 Changes baked into models/pixhawk6x_reference.glb:
-  * rotate +90 deg about Y so the baseboard's long axis runs along the Payload Standard Y axis
-    and the 6X module's four mounting holes line up with the Avionics Plate Ø6 access holes;
-  * translate +3 mm in Z (module PCB centre onto the plate centre) and +19.8 mm in Y
-    (baseboard bottom case just above the Avionics Plate top face at Y = 14 mm);
+  * rotate -90 deg about Y, mapping source (x, y, z) to (-z, y + 19.8 mm, x - 3 mm), so the
+    baseboard's long axis runs along the Payload Standard Z axis with its front panel facing
+    +Z, and the 6X module's four mounting holes line up with the Avionics Plate Ø6 access holes;
+  * the +19.8 mm Y shift puts the baseboard bottom just above the Avionics Plate top face
+    (Y = 14 mm) and the -3 mm Z shift centres the module PCB on the plate;
   * detach the long side bracket (baseboard_ports__base_bracket) so it does not hang through
     the plate.
 
@@ -34,17 +35,17 @@ BRACKET_NODE = "baseboard_ports__base_bracket"
 
 def transform_positions(arr: np.ndarray) -> np.ndarray:
     out = np.empty_like(arr)
-    out[:, 0] = arr[:, 2] + 0.0
+    out[:, 0] = -arr[:, 2] + 0.0
     out[:, 1] = arr[:, 1] + Y_OFFSET_M
-    out[:, 2] = -arr[:, 0] + Z_OFFSET_M
+    out[:, 2] = arr[:, 0] - Z_OFFSET_M
     return out
 
 
 def transform_normals(arr: np.ndarray) -> np.ndarray:
     out = np.empty_like(arr)
-    out[:, 0] = arr[:, 2]
+    out[:, 0] = -arr[:, 2]
     out[:, 1] = arr[:, 1]
-    out[:, 2] = -arr[:, 0]
+    out[:, 2] = arr[:, 0]
     return out
 
 
