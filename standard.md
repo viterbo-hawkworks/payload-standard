@@ -17,7 +17,7 @@ The goal of the standard is that a student can:
 3. test the pair on the bench; and
 4. walk into the lab and mount both on any HawkWorks drone in a few minutes.
 
-The standard is **flight-controller agnostic**. It does not require a Pixhawk 6X. However, much of the reference design is built around the **Pixhawk 6X**: four Holybro Pixhawk 6X units with standard carriers were bought for the third-year project because they are very well documented and their standards are open source (exact carrier variant TBC). The 6X is a reference implementation context, not a requirement.
+The standard is **flight-controller agnostic**. It does not require a Pixhawk 6X. However, much of the reference design is built around the **[Holybro Pixhawk 6X](https://holybro.com/products/pixhawk-6x)**: four Pixhawk 6X units with standard carriers were bought for the third-year project because they are very well documented and their standards are open source (exact carrier variant TBC). The 6X is a reference implementation context, not a requirement.
 
 ## 2. What is actually required (normative) vs reference
 
