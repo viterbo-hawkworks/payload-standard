@@ -1,5 +1,16 @@
 # Changelog
 
+## [v1.2] — 2026-12-25
+
+- Creator clarifications:
+  - Hole positions/spacing are **required/locked** (three drones were built to them); the originally arbitrary 200 mm diamond spacing is locked too. Only the number/extent of holes remains flexible by frame.
+  - 4 × Ø6 mm holes serve **both** tool/fastener access and pass-through when attaching/removing the 6X to/from its carrier.
+  - 11 mm spacing was likely chosen around the **14 mm** McMaster 93090A646 standoff (14 mm − 3 mm plate = 11 mm), not for a precise reason.
+  - Reference **top plate** is ~3 mm plexiglass (acrylic); tolerances not specified / not critical.
+  - The **Bottom Plate is the airframe bottom plate** itself; payload M3 holes have **no standoffs** — fastener length is determined by the payload requirement. No separate airframe attachment is specified.
+  - Exact Holybro carrier variant does not matter for the standard.
+- Updated status/provenance/open items accordingly. No geometry or CAD changes.
+
 ## [v1.1] — 2026-12-25
 
 - Added the creator's design intent (year-1 payload-team origin, year-3 systems engineering motivation, FC-agnostic standard, Holybro Pixhawk 6X reference context).

@@ -4,7 +4,7 @@
 
 The third-year HW-6XX project (which produced **HW-610**, **HW-620**, and **HW-630**) introduced the new **payload standard**. It covers the payload interface (**Bottom Plate**) and the **Avionics Plate** that mounts above it as one integrated assembly — the Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware. The Avionics Plate is part of the payload standard, not a separate standard.
 
-The standard is **flight-controller agnostic** (it does not require a Pixhawk 6X), although the reference design was built around the well-documented Holybro Pixhawk 6X. The Fusion assembly is the **reference design**: the actual required rule is the M3 X-pattern on a 10 mm grid, with plate sizes, cut-out shapes, and mounting hardware mostly reference choices. See [What is actually required vs reference](standard.md#2-what-is-actually-required-normative-vs-reference).
+The standard is **flight-controller agnostic** (it does not require a Pixhawk 6X), although the reference design was built around the well-documented Holybro Pixhawk 6X. The Fusion assembly is the **reference design**: the actual required rules are the locked M3 X-pattern on a 10 mm grid with required hole positions, while plate sizes, cut-out shapes, and mounting hardware are mostly reference choices. The **Bottom Plate is the airframe's bottom plate** — payloads mount directly into its M3 holes with no specified standoffs. See [What is actually required vs reference](standard.md#2-what-is-actually-required-normative-vs-reference).
 
 This repository is the home for the payload standard. It contains:
 

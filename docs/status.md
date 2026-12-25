@@ -16,33 +16,31 @@
 - [x] Parametric CadQuery package, tests, example ([`../cad/`](../cad/))
 - [x] Schematic figures ([`images/`](images/)) and STEP/STL/CSV exports ([`../exports/`](../exports/))
 
-## Resolved by creator clarification (2026-12-25)
+## Resolved by creator clarification
 
-- Why the standard exists: first-year payload team had to support two totally different drone setups (HW-600 and HW-800); third-year systems engineering made standards a hard requirement.
-- Standard is **flight-controller agnostic**; Pixhawk 6X is a reference context, not required.
-- **M3 holes in an X pattern on a 10 mm grid** (diagonal neighbour spacing 14.142 mm) is the core standard; number of holes = as many as fit; no hard min/max; reference stops at 200 × 200 mm; 3 mm thickness is only the default (not standard); 380 × 480 mm bottom plate is only the carbon sheet stock size (reference).
-- **4 × Ø6 mm holes** at (±12.2, ±15.7): for attaching/removing the 6X to its carrier — required on any Bottom Plate that might see a 6X above it; recommended on Avionics Plate only if a 6X sits on a baseboard above it.
-- **4 × Ø2 mm holes** on the reference Avionics Plate: convenience for mounting the standard Holybro baseboard; use whatever fits your FC.
-- **Two cut-outs** (oval 35 × 15 at (0,+80) for general wiring; rounded rectangle 50 × 20 R5 at (0,−55) for big servo connectors): wire pass-through from Avionics Plate to payload, front and rear, to enable standard cable lengths; shapes somewhat arbitrary.
-- **M3 press-fit inserts**: recommended for any grid hole covered above (reference puts them in the 21 holes under the Avionics Plate); not required.
-- **Avionics Plate diamond**: chosen so the standard carrier still leaves room left/right/top/bottom; 200 mm dimension arbitrary.
-- **11 mm spacing**: holds the Avionics Plate above the bottom plate so electronics/wiring pass under easily; exact why-11mm is forgotten. Reference hardware (press-fit standoffs + bushings) is a reference design; spacing is required, method is up to the implementer.
+- **Why the standard exists:** first-year payload team ("Team Guppy") had to support two totally different drone setups (HW-600 and HW-800); third-year systems engineering (Jon as student instructor) made standards a hard requirement.
+- **Flight-controller agnostic:** Pixhawk 6X is reference context, not required; exact carrier variant doesn't matter for the standard.
+- **Core standard (locked):** M3 holes in an X-pattern on a 10 mm grid (diagonal neighbour spacing 14.142 mm). **Hole positions and spacing are required** — three drones were built to them; changing them is a breaking revision. Number of holes is flexible (as many as fit); reference stops at 200 × 200 mm (41 points). 3 mm thickness is only the default; 380 × 480 mm bottom plate is only the carbon-sheet stock size (reference).
+- **Bottom Plate = airframe bottom plate:** typically carbon-fibre sheet. Payload M3 holes are just holes — no standoffs specified for them; fastener length is determined by the payload requirement. No separate airframe attachment is specified.
+- **4 × Ø6 mm holes** at (±12.2, ±15.7): used **both** for tool/fastener access and pass-through when attaching/removing the 6X to/from its carrier. Required on any Bottom Plate that might see a 6X above it; recommended on an Avionics Plate only if a 6X sits on a baseboard above it.
+- **4 × Ø2 mm holes** on the reference Avionics Plate: convenience for mounting the standard Holybro baseboard; use whatever fits your FC/hardware.
+- **Two wire cut-outs** (oval 35 × 15 at (0,+80) for general wiring/connectors; rounded rectangle 50 × 20 R5 at (0,−55) for big servo connectors): wire pass-through from Avionics Plate to payload, front and rear, for standard cable lengths; shapes somewhat arbitrary.
+- **M3 press-fit inserts:** recommended for any grid hole covered above (reference puts them in the 21 holes under the Avionics Plate); not required.
+- **Avionics Plate:** diamond shape chosen so the standard carrier leaves room left/right/top/bottom; 200 mm hole spacing chosen arbitrarily but is now locked/required. Dedicated plate built with a payload so both can be bench-tested then mounted on any drone quickly.
+- **11 mm spacing:** required vertical spacing; hardware method flexible. In fact likely chosen pragmatically around the **14 mm** McMaster 93090A646 standoff (14 mm − 3 mm plate = 11 mm), to leave room for electronics/wiring underneath.
+- **Top plate reference:** ~3 mm plexiglass (acrylic), tolerances not specified/not critical; same outline, recommended 100 mm front-to-back × 70 mm side-to-side oval above the FC, reference 30 mm above the Bottom Plate; reference only.
 
-## Not specified in the CAD / still open
+## Still open
 
-- [ ] **Why 11 mm exactly?** Creator does not remember. Clue: 11 mm gap + 3 mm plate = 14 mm, the same class as the 14 mm McMaster 93090A646 standoff. Recorded as open history.
-- [ ] **Confirm wording:** "the spacing would be required" is read as the 11 mm vertical spacing; confirm whether the 200 mm reference hole spacing / 100 mm cardinal radius is also required.
-- [ ] **Top plate reference drawing** described by the creator but not yet supplied: same outline(?), recommended 100 mm front-to-back × 70 mm side-to-side oval centred above the FC, reference top plate 30 mm above bottom plate. Add drawing + exact values when available.
-- [ ] **Exact Holybro Pixhawk 6X carrier version** that was bought (four 6X units with standard carriers).
-- [ ] **Exact use of the 4 × Ø6 mm holes** at hardware level (tool access vs fastener pass-through) — currently recorded as "for attaching/removing the 6X to the carrier".
-- [ ] **Materials, finish, tolerances** beyond default carbon-fibre 3 mm bottom plates — especially Avionics Plate/top plate material.
-- [ ] **Screw lengths and washers** for the implied M3 screws through the Avionics Plate into the 93090A646 standoffs.
-- [ ] **Airframe attachment**: how the Bottom Plate attaches to HW-610 / HW-620 / HW-630 — not represented in the export.
-- [ ] **Electrical function** on the plates (grounding/copper/shielding) — not represented in the CAD.
-- [ ] **Physical check** against real hardware when available.
+- [ ] **Top plate reference drawing** — not yet supplied; add it and confirm "same outline", mounting and exact oval/outline. It is reference-only.
+- [ ] **Avionics Plate material/finish** — bottom plate is carbon-fibre sheet (3 mm default) and reference top plate is ~3 mm plexi; Avionics Plate material is not explicitly fixed.
+- [ ] **Fastener lengths** — payload fastener length is set by the payload; nothing prescribed for the Avionics Plate-to-standoff M3 screws either — choose to suit.
+- [ ] **Electrical/functional requirements** on the plates (grounding/copper/shielding) — not specified.
+- [ ] **Physical check** — compare reference geometry against real hardware when available.
 
 ## What not to do
 
 - Do not silently change the reference dimensions in `cad/src/viterbo_payload_standard/dims.py`; update `standard.md`, provenance, and tests if a verified correction is needed.
 - Do not present reference-only values (380 × 480 plate, 3 mm thickness, 41-hole extent, hardware part numbers) as hard standard requirements.
+- Treat hole positions/spacing and the 11 mm vertical spacing as required/locked — changes are breaking revisions.
 - Do not assume materials or tolerances that are not in the CAD files or creator's notes — leave them as TBC/open.
