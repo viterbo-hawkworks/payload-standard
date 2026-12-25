@@ -1,0 +1,214 @@
+{
+  "schema": "fortney.hardware-viewer/v1",
+  "brand": {
+    "wordmark": "docs/assets/hawkw-wordmark-white.svg",
+    "favicon": "docs/assets/hawkw-favicon.svg"
+  },
+  "page": {
+    "title": "HawkWorks Payload Standard | 3D Viewer",
+    "eyebrow": [
+      "Viterbo HawkWorks",
+      "Payload Standard v1.3",
+      "HW-610 / HW-620 / HW-630"
+    ],
+    "kicker": "HAWKWORKS / PAYLOAD STANDARD",
+    "heading_html": "Payload <span>Standard</span> in 3D",
+    "lead_html": "The reference assembly from the original Fusion 360 files: <strong>Bottom Plate</strong>, <strong>Avionics Plate</strong>, four sleeves, four press-fit standoffs and 21 M3 inserts. Drag to orbit, click a part for its details, and use <strong>Explode Avionics Plate</strong> to lift the plate off the stack.",
+    "specs": [
+      { "label": "Grid", "value": "M3 · 10 mm X-pattern" },
+      { "label": "Stack", "value": "11 mm gap · z 0..14 mm" },
+      { "label": "Avionics Plate", "value": "210 × 210 × 3 mm diamond" },
+      { "label": "Bottom Plate", "value": "380 × 480 × 3 mm reference" }
+    ],
+    "hints": [
+      "Drag to orbit",
+      "Scroll to zoom",
+      "Click a part to inspect"
+    ],
+    "mark_html": "HawkWorks <span class=\"sep\">/</span> Viterbo University",
+    "note_html": "Built from the build123d model of the original Fusion 360 export. Hardware envelopes are simplified (threads are not modelled). Reference design only — verify against hardware before fabrication. Avionics Plate material is whatever you want to make it from. Files, spec and SRS: <code>github.com/viterbo-hawkworks/payload-standard</code>.",
+    "labels": {
+      "count_noun": "parts visible",
+      "show_all": "Show all",
+      "hide_all": "Hide all"
+    }
+  },
+  "groups": [
+    {
+      "id": "plates",
+      "title": "Plates",
+      "badge": "2 layers",
+      "items": [
+        {
+          "id": "bottom_plate",
+          "label": "Bottom Plate",
+          "tag": "airframe bottom plate",
+          "tag_style": "navy",
+          "meta": [
+            "380 × 480 × 3 mm reference plate — the airframe's bottom carbon-fibre plate.",
+            "41-point X-grid at 10 mm pitch, 21 M3 press-fit insert seats, 20 plain Ø3.0 mm holes, four Ø5.4 mm standoff holes, four Ø6.0 mm carrier-access holes and both wire cut-outs."
+          ],
+          "dockline": "380 × 480 × 3 mm reference · 41 grid holes · Ø4.2 seats + Ø3.0 through",
+          "glb": "models/payload_standard.glb",
+          "node": "bottom_plate",
+          "default": true,
+          "solo": true,
+          "solo_anchor": true
+        },
+        {
+          "id": "avionics_plate",
+          "label": "Avionics Plate",
+          "tag": "explodes up",
+          "tag_style": "silver",
+          "meta": [
+            "Rounded 45° diamond, 210 × 210 mm bounding box, 3 mm reference thickness, sitting 11 mm above the Bottom Plate.",
+            "Matching wire cut-outs, four Ø3.0 mm mounting holes at ±100 mm, four Ø6.0 mm access holes at (±12.2, ±15.7) and four Ø2.0 mm Holybro baseboard holes."
+          ],
+          "dockline": "210 × 210 × 3 mm · 4× Ø3 mounting · 4× Ø6 access · 4× Ø2 baseboard",
+          "glb": "models/payload_standard.glb",
+          "node": "avionics_plate",
+          "default": true,
+          "solo": true,
+          "explode": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "badge": "reference stack",
+      "items": [
+        {
+          "id": "sleeves",
+          "label": "Sleeves ×4",
+          "tag": "reference hardware",
+          "tag_style": "silver",
+          "meta": [
+            "OD 10.0 / ID 5.5 × 11.0 mm sleeves at the four cardinal positions (±100, 0) and (0, ±100).",
+            "Set the 11 mm gap between the plates; spacing is required, hardware method is up to the builder."
+          ],
+          "dockline": "OD 10.0 · ID 5.5 · length 11.0 mm · z = 0..11 mm",
+          "glb": "models/payload_standard.glb",
+          "node": "sleeves",
+          "default": true,
+          "solo": true
+        },
+        {
+          "id": "standoffs",
+          "label": "Press-fit threaded standoffs ×4",
+          "tag": "McMaster 93090A646",
+          "tag_style": "navy",
+          "meta": [
+            "M3 × 0.5 press-fit threaded standoffs (5.4 mm OD, 14 mm class) with hex flange under the Bottom Plate.",
+            "Simplified envelope in this viewer — threads are not modelled. Reference hardware only."
+          ],
+          "dockline": "5.4 mm OD · 14 mm class · M3 × 0.5 · hex flange 6.4 mm A/F",
+          "glb": "models/payload_standard.glb",
+          "node": "standoffs",
+          "default": true,
+          "solo": true
+        },
+        {
+          "id": "m3_inserts",
+          "label": "M3 press-fit inserts ×21",
+          "tag": "McMaster 95117A499",
+          "tag_style": "silver",
+          "meta": [
+            "21 M3 press-fit nuts in the inner grid points (k = 0..5) covered by the Avionics Plate.",
+            "Recommended, not required: avoids holding a nut underneath a mounted plate. Simplified envelope — threads not modelled."
+          ],
+          "dockline": "21 inserts · M3 × 0.5 · 4.2 mm seat · 5.56 mm head",
+          "glb": "models/payload_standard.glb",
+          "node": "m3_inserts",
+          "default": true,
+          "solo": true
+        }
+      ]
+    }
+  ],
+  "explode": {
+    "enabled": true,
+    "max_mm": 42.0,
+    "label": "Explode Avionics Plate"
+  },
+  "camera": {
+    "fov": 32,
+    "default_view": "iso",
+    "zoom_min_m": 0.05,
+    "zoom_max_m": 1.2,
+    "padding": 1.12
+  },
+  "inspector": {
+    "bottom_plate": {
+      "title": "Bottom Plate",
+      "subtitle": "The airframe's bottom plate — 380 × 480 × 3 mm reference",
+      "badge": "plate",
+      "description": "Reference carbon-fibre bottom plate. Payloads bolt directly into the M3 X-grid — there are no payload standoffs. The 380 × 480 mm size is the carbon sheet used for the reference plate, not a fixed standard size, and 3 mm is only the default thickness.",
+      "fields": [
+        { "label": "Grid", "value": "41 holes: (0,0) + (±10k, ±10k) for k = 1..10" },
+        { "label": "Inner seats", "value": "21 × Ø4.2 mm × 1.5 mm deep + Ø3.0 mm through" },
+        { "label": "Outer holes", "value": "20 × Ø3.0 mm through" },
+        { "label": "Carrier access", "value": "4 × Ø6.0 mm at (±12.2, ±15.7) mm" },
+        { "label": "Wire cut-outs", "value": "Oval 35 × 15 at (0, +80); rounded slot 50 × 20 R5 at (0, −55)" }
+      ],
+      "link": { "label": "Payload Standard spec", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+    },
+    "avionics_plate": {
+      "title": "Avionics Plate",
+      "subtitle": "Rounded 45° diamond — 210 × 210 × 3 mm reference, z = 11..14 mm",
+      "badge": "plate",
+      "description": "Dedicated plate built with a payload and its electronics. The reference shape is a rounded diamond so the standard carrier keeps room left, right, front and back. Material is whatever you want to make the plate from. Use Explode to lift it off the sleeve and standoff stack.",
+      "fields": [
+        { "label": "Outline", "value": "45° diamond, R5 tips, bbox 210 × 210 mm" },
+        { "label": "Mounting holes", "value": "4 × Ø3.0 mm at (+100,0), (0,+100), (−100,0), (0,−100)" },
+        { "label": "Access holes", "value": "4 × Ø6.0 mm at (±12.2, ±15.7) mm" },
+        { "label": "Baseboard holes", "value": "4 × Ø2.0 mm at (±21.5, −26) and (±21.5, +32)" },
+        { "label": "Spacing", "value": "bottom face 11 mm above Bottom Plate top" }
+      ],
+      "link": { "label": "Avionics section", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+    },
+    "sleeves": {
+      "title": "Sleeves / spacers ×4",
+      "subtitle": "OD 10.0 / ID 5.5 × 11.0 mm — reference hardware",
+      "badge": "hardware",
+      "description": "Four sleeves at the cardinal positions set the required 11 mm gap between the Bottom Plate top face and the Avionics Plate bottom face. Spacing is required; the sleeves and press-fit standoffs are the reference way to achieve it.",
+      "fields": [
+        { "label": "Quantity", "value": "4 (at ±100 mm on X and Y axes)" },
+        { "label": "Size", "value": "OD 10.0 mm · ID 5.5 mm · length 11.0 mm" },
+        { "label": "Height", "value": "z = 0..11 mm in the assembly" }
+      ],
+      "link": { "label": "Stack and hardware", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+    },
+    "standoffs": {
+      "title": "Press-fit threaded standoffs ×4",
+      "subtitle": "McMaster-Carr 93090A646 — M3 × 0.5, 5.4 mm OD, 14 mm class",
+      "badge": "hardware",
+      "description": "Four 18-8 stainless press-fit threaded standoffs sit through the Bottom Plate's Ø5.4 mm cardinal holes from below, with the hex flange under the plate. Their bodies run inside the sleeves; M3 screws through the Avionics Plate thread into them. Simplified envelope — threads are not modelled.",
+      "fields": [
+        { "label": "Part", "value": "McMaster-Carr 93090A646" },
+        { "label": "Body", "value": "Ø5.4 mm OD · 14 mm class length" },
+        { "label": "Flange", "value": "6.4 mm across flats · 0.64 mm thick" },
+        { "label": "Thread", "value": "M3 × 0.5 (modelled as 3 mm bore)" }
+      ],
+      "link": { "label": "Reference stack", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+    },
+    "m3_inserts": {
+      "title": "M3 press-fit inserts ×21",
+      "subtitle": "McMaster-Carr 95117A499 — reference inserts",
+      "badge": "hardware",
+      "description": "The 21 inner X-grid points (k = 0..5) sit under the Avionics Plate. The reference puts M3 press-fit nuts in them so you do not have to hold a loose nut underneath a mounted plate. Recommended rather than required; simplified envelope — threads are not modelled.",
+      "fields": [
+        { "label": "Quantity", "value": "21 (centre + 4 points at each k = 1..5)" },
+        { "label": "Reference part", "value": "McMaster-Carr 95117A499" },
+        { "label": "Seat", "value": "Ø4.2 mm × 1.5 mm deep from top, Ø3.0 mm through" }
+      ],
+      "link": { "label": "Grid and inserts", "url": "https://github.com/viterbo-hawkworks/payload-standard/blob/main/standard.md" }
+    }
+  },
+  "build": {
+    "outputs": [
+      "docs/index.html",
+      "exports/payload-standard-viewer.html"
+    ]
+  }
+}

@@ -9,7 +9,8 @@
 
 <p align="center">
   <strong>The payload interface for the HawkWorks third-year drones.</strong><br>
-  Build a payload. Build an Avionics Plate for it. Bolt both onto any HawkWorks aircraft.
+  Build a payload. Build an Avionics Plate for it. Bolt both onto any HawkWorks aircraft.<br>
+  <a href="https://viterbo-hawkworks.github.io/payload-standard/"><strong>Open the interactive 3D viewer →</strong></a>
 </p>
 
 ---
@@ -46,11 +47,18 @@ Full dimensions, IDs and notes: [`standard.md`](standard.md). For formal require
 |:--:|:--:|
 | [![Bottom Plate top view](docs/images/bottom_plate_top.png)](docs/images/bottom_plate_top.png) | [![Avionics Plate top view](docs/images/avionics_plate_top.png)](docs/images/avionics_plate_top.png) |
 
+## 3D viewer
+
+[![HawkWorks Payload Standard 3D viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/payload-standard/)
+
+The interactive viewer from the shared [FortneyMFG hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) is live at **<https://viterbo-hawkworks.github.io/payload-standard/>**, with a self-contained offline copy at [`exports/payload-standard-viewer.html`](exports/payload-standard-viewer.html). It shows the reference assembly in 3D with layer toggles, an **Explode Avionics Plate** slider, click-to-inspect details, and PNG/share/export controls. See [`docs/viewer.md`](docs/viewer.md).
+
 ## Grab the files
 
 | File | What it is |
 |---|---|
 | [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/) | Untouched original `.step`, `.f3z` and `.zip` exports (02:31 version, with the wire cut-outs in both plates) |
+| [`exports/payload-standard-viewer.html`](exports/payload-standard-viewer.html) | Offline single-file 3D viewer |
 | [`exports/bottom_plate.step`](exports/bottom_plate.step) · [STL](exports/bottom_plate.stl) | Corrected Bottom Plate |
 | [`exports/avionics_plate.step`](exports/avionics_plate.step) · [STL](exports/avionics_plate.stl) | Avionics Plate |
 | [`exports/viterbo_payload_standard_assembly.step`](exports/viterbo_payload_standard_assembly.step) | Named assembly: both plates, four sleeves, four standoffs, 21 inserts |
@@ -92,12 +100,18 @@ export_step(puck, "puck.step")
 standard.md                 Full specification: dimensions, required vs reference, stack, top plate
 source/                     Original Fusion 360 .step / .f3z / .zip + SHA-256 checksums
 cad/                        build123d package, tests, example mount, hero render script
-exports/                    Generated STEP/STL files, assembly, standard_points.csv
+models/payload_standard.glb 3D model for the shared FortneyMFG hardware viewer
+viewer.json                 Viewer manifest (layers, explode, inspector cards, page text)
+docs/index.html             Built single-file 3D viewer (GitHub Pages)
+exports/                    Generated STEP/STL files, assembly, standard_points.csv, offline viewer HTML
+docs/viewer.md              Viewer notes, rebuild steps and license
 docs/status.md              What is done and what is still open
 docs/SRS.md                 Requirements SRS (Fortney Manufacturing compact profile, validated)
 docs/provenance.md          Where the files came from and how the numbers were checked
 .github/workflows/srs.yml   CI check: runs the engineering-standards SRS validator
-docs/images/                Hero render and schematic diagrams
+.github/workflows/pages.yml CI/deploy: builds and publishes the 3D viewer to GitHub Pages
+docs/images/                Hero render, viewer screenshot and schematic diagrams
+tools/generate_viewer_model.py   GLB generator for the viewer
 CHANGELOG.md                Version history
 ```
 

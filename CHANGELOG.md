@@ -1,5 +1,13 @@
 # Changelog
 
+## 3D viewer — 2026-12-25
+
+- Added a 3D viewer using the shared **FortneyManufacturingLLC/hardware-viewer**:
+  - `tools/generate_viewer_model.py` builds `models/payload_standard.glb` (1.17 MB, 24,428 triangles) from the build123d CAD with layers Bottom Plate, Avionics Plate, Sleeves, Standoffs and M3 inserts.
+  - `viewer.json` configures the page with HawkWorks brand assets, layer toggles, an **Explode Avionics Plate** slider, inspector cards for every part, and outputs `docs/index.html` + `exports/payload-standard-viewer.html`.
+  - Added `.github/workflows/pages.yml` calling the shared Pages workflow; screenshot in `docs/images/viewer-hero.png`; notes and rebuild steps in `docs/viewer.md`.
+- Documented GPL-3.0-only viewer embed in `LICENSES/GPL-3.0-only.txt` and `docs/viewer.md`.
+
 ## CAD migration and SRS — 2026-12-25
 
 - Ported the CAD package in `cad/` from CadQuery to **build123d** (`build123d>=0.15`). Geometry and public Python API are unchanged; `bottom_plate`, `avionics_plate`, `mount_plate`, etc. now return build123d objects. Regenerated all exports/STEP/STL files and example puck from build123d; tests pass 7/7.
