@@ -1,4 +1,4 @@
-# Parametric CAD — Viterbo HawkWorks Payload Standard
+# Parametric CAD — Viterbo HAWK WORKS Payload Standard
 
 Python (build123d) models for the **Viterbo Payload Standard**: the Bottom Plate, the Avionics Plate, the sleeve spacers, and simplified envelopes of the purchased standoffs and M3 press-fit nuts. It also includes helpers for making **custom payload mounts** that bolt to the standard's mounting grid.
 

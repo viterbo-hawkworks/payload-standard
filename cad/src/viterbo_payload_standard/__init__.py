@@ -1,4 +1,4 @@
-"""Parametric Python CAD for the Viterbo HawkWorks Payload Standard.
+"""Parametric Python CAD for the Viterbo HAWK WORKS Payload Standard.
 
 See README.md and AGENTS.md in this package directory, and ../.. /standard.md
 for the standard.

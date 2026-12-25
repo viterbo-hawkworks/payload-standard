@@ -220,7 +220,7 @@ def main():
             ax.text(xt, yt - 0.035 * H, body, color="#9fb1c8", fontsize=10.5, ha=ha, va="top", linespacing=1.45, zorder=20)
 
     # Title block (figure coordinates)
-    fig.text(0.045, 0.955, "HAWKWORKS", color="#f0a23a", fontsize=15, weight="bold", va="top")
+    fig.text(0.045, 0.955, "HAWK WORKS", color="#f0a23a", fontsize=15, weight="bold", va="top")
     fig.text(0.045, 0.920, "Payload Standard", color="#f2f6fb", fontsize=34, weight="bold", va="top")
     fig.text(0.047, 0.868, "Viterbo University · HW-610 / HW-620 / HW-630", color="#9fb1c8", fontsize=12, va="top")
     fig.text(0.047, 0.840, "M3 X-grid on a 10 mm pitch · 14.142 mm diagonal · 11 mm stack", color="#9fb1c8", fontsize=12, va="top")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build models/payload_standard.glb for the shared FortneyMFG hardware-viewer.
 
-Source geometry: the HawkWorks Payload Standard CadQuery-independent build123d model in
+Source geometry: the HAWK WORKS Payload Standard CadQuery-independent build123d model in
 `cad/`. No external CAD download is needed; the original Fusion 360 export is archived in
 `source/fusion-export-2026-12-25/`.
 
@@ -50,7 +50,7 @@ from viterbo_payload_standard import (  # noqa: E402
 
 OUT = ROOT / "models" / "payload_standard.glb"
 
-# Linear RGB, metallic, roughness — HawkWorks colours for the reference assembly.
+# Linear RGB, metallic, roughness — HAWK WORKS colours for the reference assembly.
 MATERIALS = {
     "bottom_plate": ((0.105, 0.130, 0.165), 0.20, 0.58),
     "avionics_plate": ((0.520, 0.620, 0.740), 0.35, 0.40),
@@ -114,7 +114,7 @@ class GLB:
         }
         self.materials: dict[str, int] = {}
         self.gltf = GLTF2(
-            asset=Asset(version="2.0", generator="HawkWorks payload-standard tools/generate_viewer_model.py (build123d)"),
+            asset=Asset(version="2.0", generator="HAWK WORKS payload-standard tools/generate_viewer_model.py (build123d)"),
             scene=0,
             scenes=[],
             nodes=[],
@@ -229,7 +229,7 @@ class GLB:
             self.gltf.nodes.append(Node(name=group_name, children=group_children))
             root_children.append(len(self.gltf.nodes) - 1)
         self.gltf.nodes.append(Node(name="payload_standard", children=root_children))
-        self.gltf.scenes.append(Scene(name="HawkWorks Payload Standard", nodes=[len(self.gltf.nodes) - 1]))
+        self.gltf.scenes.append(Scene(name="HAWK WORKS Payload Standard", nodes=[len(self.gltf.nodes) - 1]))
         self.gltf.buffers = [Buffer(byteLength=len(self.blob))]
         self.gltf.set_binary_blob(bytes(self.blob))
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,7 @@ Live viewer (GitHub Pages): **<https://viterbo-hawkworks.github.io/payload-stand
 
 Offline copy: [`../exports/payload-standard-viewer.html`](../exports/payload-standard-viewer.html) — the same page as [`index.html`](index.html), fully self-contained (GLB, CSS and JS embedded; no network needed once downloaded).
 
-![HawkWorks Payload Standard 3D viewer](images/viewer-hero.png)
+![HAWK WORKS Payload Standard 3D viewer](images/viewer-hero.png)
 
 *The reference assembly in the shared FortneyMFG hardware viewer, with the Avionics Plate exploded off the stack.*
 
@@ -26,7 +26,7 @@ Controls: orbit/zoom, `3/4 Top`, `3/4 Bottom`, `Top`, `Front`, `Side`, `Fit`, `R
 
 ### Pixhawk 6X reference model
 
-The `Pixhawk 6X reference` group comes from [`viterbo-hawkworks/pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference). Its GLB is derived from `pixhawk-6x-reference/models/pixhawk6x_basev2a.glb` (official Holybro `pixhawk6x-REV8-basev2-A-rc08.stp`, converted there for the web). [`../tools/prepare_pixhawk6x_reference_glb.py`](../tools/prepare_pixhawk6x_reference_glb.py) rotates it +90° about Y, shifts it +3 mm in Z so the 6X module's four mounting holes line up with the Avionics Plate's Ø6 access holes, lifts it +19.8 mm in Y so the baseboard sits just above the Avionics Plate top face, and detaches the long side bracket.
+The `Pixhawk 6X reference` group comes from [`viterbo-hawkworks/pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference). Its GLB is derived from `pixhawk-6x-reference/models/pixhawk6x_basev2a.glb` (official Holybro `pixhawk6x-REV8-basev2-A-rc08.stp`, converted there for the web). [`../tools/prepare_pixhawk6x_reference_glb.py`](../tools/prepare_pixhawk6x_reference_glb.py) rotates it −90° about Y (a 180° turn from the first placement, so the baseboard's front panel faces the +Z end), centres the 6X module's PCB on the Avionics Plate with a 3 mm shift along Z so its four mounting holes line up with the plate's Ø6 access holes, lifts it +19.8 mm in Y so the baseboard sits just above the Avionics Plate top face, and detaches the long side bracket.
 
 Placement is **illustrative, not a fit check**: the baseboard's own mounting holes, standoffs, exact baseboard revision and hardware interference have not been verified. Toggle the group off in **Layers** to inspect the Payload Standard parts on their own.
 
@@ -38,12 +38,29 @@ Placement is **illustrative, not a fit check**: the baseboard's own mounting hol
 | [`../models/payload_standard.glb`](../models/payload_standard.glb) | Committed model: ~1.17 MB, 24,428 triangles, 8 nodes |
 | [`../models/pixhawk6x_reference.glb`](../models/pixhawk6x_reference.glb) | Pixhawk 6X reference GLB derived from `pixhawk-6x-reference` (official Holybro 6X REV8 + Standard Baseboard v2A RC08), placed on the Avionics Plate (5.35 MB) |
 | [`../tools/prepare_pixhawk6x_reference_glb.py`](../tools/prepare_pixhawk6x_reference_glb.py) | Rebuilds the transformed 6X reference GLB from a sibling `pixhawk-6x-reference` checkout |
-| [`../viewer.json`](../viewer.json) | Manifest for the shared viewer: page text, HawkWorks `brand` override, groups/layers (including optional Pixhawk 6X reference), explode settings, inspector cards, output paths |
-| [`index.html`](index.html), [`../exports/payload-standard-viewer.html`](../exports/payload-standard-viewer.html) | Built single-file pages (about 1.7 MB; embed GLB, CSS and JS) |
-| [`assets/hawkw-wordmark-white.svg`](assets/hawkw-wordmark-white.svg), [`assets/hawkw-favicon.svg`](assets/hawkw-favicon.svg) | HawkWorks masthead mark and favicon used through the manifest `brand` override |
+| [`../viewer.json`](../viewer.json) | Manifest for the shared viewer: page text, HAWK WORKS `brand` override (wordmark, favicon, width and Viterbo theme), groups/layers (including optional Pixhawk 6X reference), explode settings, inspector cards, output paths |
+| [`index.html`](index.html), [`../exports/payload-standard-viewer.html`](../exports/payload-standard-viewer.html) | Built single-file pages (about 8.9 MB; embed both GLBs, CSS and JS) |
+| [`../assets/brand/hawkworks-wordmark-white.svg`](../assets/brand/hawkworks-wordmark-white.svg), [`../assets/brand/hawkworks-favicon.svg`](../assets/brand/hawkworks-favicon.svg) | HAWK WORKS masthead lockup (V-Hawk + wordmark) and favicon used through the manifest `brand` override |
+| [`../assets/brand/`](../assets/brand/) | Full local brand kit: banner, color/white lockups, V-Hawk mascot, Viterbo University signatures |
 | [`../.github/workflows/pages.yml`](../.github/workflows/pages.yml) | Calls the shared `FortneyManufacturingLLC/hardware-viewer/.github/workflows/pages.yml@main` reusable workflow to build and deploy `docs/` |
 
-The viewer engine and builder live in [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer). This repo carries only the manifest, GLB and HawkWorks brand SVGs — no viewer fork.
+The viewer engine and builder live in [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer). This repo carries only the manifest, GLB and HAWK WORKS brand SVGs — no viewer fork.
+
+### Viterbo branding and theme
+
+The viewer uses the shared viewer's per-project `brand` override; see the [HAWK WORKS brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md#3d-viewers) for the full palette and rules.
+
+| Manifest key | Value | Effect |
+|---|---|---|
+| `brand.wordmark` | `assets/brand/hawkworks-wordmark-white.svg` | White HAWK WORKS / VITERBO UNIVERSITY lockup with the official V-Hawk mascot in the masthead |
+| `brand.favicon` | `assets/brand/hawkworks-favicon.svg` | Navy rounded-square tab icon with the V-Hawk mascot |
+| `brand.wordmark_width` | `260` | Wider desktop masthead lockup (narrow screens cap at 156 px) |
+| `brand.theme.primary` | `#1f2f5f` | Viterbo Navy for headings, buttons, active states, links and spec values |
+| `brand.theme.accent` | `#a51e36` | Viterbo Red for the kicker, heading emphasis, status dot, stage mark and inspector top rule |
+| `brand.theme.masthead_*` | `#2a4079` / `#18264d` / `#74c4d6` | Navy masthead gradient with a thin Flood Blue rule underneath |
+| `brand.theme.stage` | `#eef2f7` | Light neutral canvas behind the model |
+
+Red is kept off the Navy masthead: the mascot carries its own red and white safety stroke, and red text appears only on white surfaces. The theme is applied by the upstream builder as CSS custom properties appended after the default stylesheet, so no viewer code is forked here.
 
 ### Rebuild
 
@@ -59,11 +76,11 @@ python ..\..\hardware-viewer\tools\build_viewer.py viewer.json --check
 python ..\..\hardware-viewer\tools\build_viewer.py viewer.json
 ```
 
-The model is tessellated for web display; hardware standoffs and inserts are simplified envelopes without threads, and the implied top M3 screws are not modelled. Colours are HawkWorks' own. Treat the viewer as a visual/assembly reference, not as dimensional or fabrication data.
+The model is tessellated for web display; hardware standoffs and inserts are simplified envelopes without threads, and the implied top M3 screws are not modelled. Colours are HAWK WORKS' own. Treat the viewer as a visual/assembly reference, not as dimensional or fabrication data.
 
 ## Licensing
 
 - Embedded viewer code in `docs/index.html` and `exports/payload-standard-viewer.html`: **GPL-3.0-only**, from [`FortneyManufacturingLLC/hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) (license text: [`../LICENSES/GPL-3.0-only.txt`](../LICENSES/GPL-3.0-only.txt)).
-- `viewer.json`, `models/payload_standard.glb`, generator and docs: first-party HawkWorks work.
+- `viewer.json`, `models/payload_standard.glb`, generator and docs: first-party HAWK WORKS work.
 - **Pixhawk 6X reference model** (`models/pixhawk6x_reference.glb`): derived from the official Holybro CAD conversion in [`viterbo-hawkworks/pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference). Holybro's CAD download carries no license statement; it is used as reference at the interim custodian's discretion and will be removed on request — see the [rights review](https://github.com/viterbo-hawkworks/pixhawk-6x-reference/blob/main/docs/rights.md). Not affiliated with or endorsed by Holybro.
-- HawkWorks mark and favicon in `docs/assets/`: HawkWorks first-party marks.
+- HAWK WORKS mark, favicon and V-Hawk mascot in `assets/brand/`: Viterbo University and HAWK WORKS trademarks used to identify the program; not licensed under an open license. The V-Hawk mascot and VITERBO wordmark are taken unmodified from the 2021 Viterbo Brand Guidelines; the HAWK WORKS lockup follows the athletics stacked sport-specific layout. See the [brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md#trademarks-and-permissions).

@@ -1,17 +1,28 @@
 {
   "schema": "fortney.hardware-viewer/v1",
   "brand": {
-    "wordmark": "docs/assets/hawkw-wordmark-white.svg",
-    "favicon": "docs/assets/hawkw-favicon.svg"
+    "wordmark": "assets/brand/hawkworks-wordmark-white.svg",
+    "favicon": "assets/brand/hawkworks-favicon.svg",
+    "wordmark_width": 260,
+    "theme": {
+      "primary": "#1f2f5f",
+      "primary_dark": "#141f42",
+      "primary_soft": "#e9edf4",
+      "accent": "#a51e36",
+      "masthead_top": "#2a4079",
+      "masthead_bottom": "#18264d",
+      "masthead_border": "#74c4d6",
+      "stage": "#eef2f7"
+    }
   },
   "page": {
-    "title": "HawkWorks Payload Standard | 3D Viewer",
+    "title": "HAWK WORKS Payload Standard | 3D Viewer",
     "eyebrow": [
-      "Viterbo HawkWorks",
+      "Viterbo HAWK WORKS",
       "Payload Standard v1.3",
       "HW-610 / HW-620 / HW-630"
     ],
-    "kicker": "HAWKWORKS / PAYLOAD STANDARD",
+    "kicker": "HAWK WORKS / PAYLOAD STANDARD",
     "heading_html": "Payload <span>Standard</span> in 3D",
     "lead_html": "The reference assembly from the original Fusion 360 files: <strong>Bottom Plate</strong>, <strong>Avionics Plate</strong>, four sleeves, four press-fit standoffs and 21 M3 inserts. The optional <strong>Pixhawk 6X reference</strong> layer shows the official Holybro 6X module + Standard Baseboard sitting on the Avionics Plate. Drag to orbit, click parts for details, and use <strong>Explode Avionics Plate</strong> to lift the plate and 6X off the stack.",
     "specs": [
@@ -37,7 +48,7 @@
       "Scroll to zoom",
       "Click a part to inspect"
     ],
-    "mark_html": "HawkWorks <span class=\"sep\">/</span> Viterbo University",
+    "mark_html": "HAWK WORKS <span class=\"sep\">/</span> Viterbo University",
     "note_html": "Built from the build123d model of the original Fusion 360 export. Hardware envelopes are simplified (threads are not modelled). Reference design only — verify against hardware before fabrication. Avionics Plate material is whatever you want to make it from. The Pixhawk 6X / Standard Baseboard v2A model is the official Holybro CAD converted in <code>viterbo-hawkworks/pixhawk-6x-reference</code> and shown for context only; its placement on the Avionics Plate is illustrative, not a fit check, and it is not affiliated with or endorsed by Holybro. Files, spec and SRS: <code>github.com/viterbo-hawkworks/payload-standard</code>.",
     "labels": {
       "count_noun": "parts visible",
@@ -149,7 +160,7 @@
           "tag_style": "navy",
           "meta": [
             "Official Holybro Pixhawk 6X REV8 module, shown for context only — not required by the Payload Standard.",
-            "Rotated 90° so its mounting pattern lines up with the Avionics Plate Ø6 access holes; lifts with the Avionics Plate in Explode."
+            "Rotated 90° about Y with the baseboard's front panel facing the +Z end so its mounting pattern lines up with the Avionics Plate Ø6 access holes; lifts with the Avionics Plate in Explode."
           ],
           "dockline": "36 × 29 mm PCB · 38.8 × 31.8 × 14.6 mm case · 4× Ø2.0 mm grounded holes",
           "glb": "models/pixhawk6x_reference.glb",
@@ -404,13 +415,13 @@
     },
     "module_details": {
       "title": "Pixhawk 6X internals and small parts",
-      "subtitle": "Official REV8 geometry, HawkWorks colours",
+      "subtitle": "Official REV8 geometry, HAWK WORKS colours",
       "badge": "6X module",
-      "description": "Internal shields/boards, card sockets and small SMD parts from the official REV8 CAD. Most are hidden inside the housing. Colours are HawkWorks' own; the STEP carries no usable colour data.",
+      "description": "Internal shields/boards, card sockets and small SMD parts from the official REV8 CAD. Most are hidden inside the housing. Colours are HAWK WORKS' own; the STEP carries no usable colour data.",
       "fields": [
         {
           "label": "Colours",
-          "value": "HawkWorks palette"
+          "value": "HAWK WORKS palette"
         },
         {
           "label": "Visibility",

@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <!-- Compact SRS (org extension) following Fortney Manufacturing engineering-standards. -->
 
-# HawkWorks Payload Standard System Requirements Specification (SRS)
+# HAWK WORKS Payload Standard System Requirements Specification (SRS)
 
 *(Status: Draft)*
 
 **Version:** 0.1.0
 **Authors:** Jon Fortney
-**Reviewers:** HawkWorks / Fortney Manufacturing Systems Engineering
+**Reviewers:** HAWK WORKS / Fortney Manufacturing Systems Engineering
 **Created:** 2026-12-25
 **Last Updated:** 2026-12-25
 
@@ -45,13 +45,13 @@
 
 ## 1. Purpose & Scope
 
-- **Purpose:** Define what a conforming HawkWorks payload interface and Avionics Plate must satisfy, so payloads, plates and bracket designs can be built by different students and still bolt onto the HW-610 / HW-620 / HW-630 aircraft (and later HawkWorks builds) without redesigning the interface each time.
+- **Purpose:** Define what a conforming HAWK WORKS payload interface and Avionics Plate must satisfy, so payloads, plates and bracket designs can be built by different students and still bolt onto the HW-610 / HW-620 / HW-630 aircraft (and later HAWK WORKS builds) without redesigning the interface each time.
 - **In Scope:** Bottom Plate payload mounting grid; conditional Pixhawk 6X access holes; wire pass-throughs; Avionics Plate interface, outline and spacing; materials freedom; reference hardware; CAD model and delivered exports.
 - **Out of Scope:** Pixhawk 6X electrical/pinout design; the unfinished KiCad carrier PCB ([`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate)); flight-control firmware; vehicle performance; manufacturing tolerances of the plates; the top plate reference drawing (not yet supplied); certification.
 
 ## 2. Context & Constraints
 
-In year one of HawkWorks drones, two teams built HW-600 and HW-800 to different requirements, and the payload team ("Team Guppy") had to build for two different hardware setups. In year three, the systems-engineering drone section made a common payload standard a hard requirement so that a student can build a payload, build an Avionics Plate for it, test both on the bench, and mount both onto any HawkWorks drone in a few minutes.
+In year one of HAWK WORKS drones, two teams built HW-600 and HW-800 to different requirements, and the payload team ("Team Guppy") had to build for two different hardware setups. In year three, the systems-engineering drone section made a common payload standard a hard requirement so that a student can build a payload, build an Avionics Plate for it, test both on the bench, and mount both onto any HAWK WORKS drone in a few minutes.
 
 **Baseline and reference files:**
 
@@ -172,20 +172,20 @@ Verification types: **I** inspection/measurement of the STEP or CAD model, **T**
 
 | ID | Risk / Open Issue | Impact | Mitigation / Next Action | Owner |
 |---|---|---|---|---|
-| RISK-PAY-1 | No physical plate or hardware has been measured against the CAD model. | Medium | Measure a real plate and sleeve/standoff stack; record results in `docs/status.md` and update verification evidence. | HawkWorks |
-| RISK-PAY-2 | Top plate reference drawing is not in the repo. | Low | Add the drawing when supplied; confirm "same outline" and mounting; keep reference-only status. | Jon Fortney / HawkWorks |
+| RISK-PAY-1 | No physical plate or hardware has been measured against the CAD model. | Medium | Measure a real plate and sleeve/standoff stack; record results in `docs/status.md` and update verification evidence. | HAWK WORKS |
+| RISK-PAY-2 | Top plate reference drawing is not in the repo. | Low | Add the drawing when supplied; confirm "same outline" and mounting; keep reference-only status. | Jon Fortney / HAWK WORKS |
 | RISK-PAY-3 | Plate material, finish and tolerances are not fixed (by design), so builders can make dimensional choices that cause fit problems. | Medium | Use the 11 mm spacing and cardinal hole positions as fixed checks; document actual material/finish/tolerance per build. | Builders |
-| RISK-PAY-4 | Hole positions or spacing revised later would break the three existing drones. | High | Treat R-PAY-002 and R-PAY-007 as locked; any revision requires a new standard version and migration note. | HawkWorks |
-| RISK-PAY-5 | Relationship between the mechanical Avionics Plate and the unfinished KiCad carrier PCB is unresolved until the KiCad files are uploaded. | Medium | Track in [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); do not assume carrier shape or mounting until files are reviewed. | HawkWorks |
+| RISK-PAY-4 | Hole positions or spacing revised later would break the three existing drones. | High | Treat R-PAY-002 and R-PAY-007 as locked; any revision requires a new standard version and migration note. | HAWK WORKS |
+| RISK-PAY-5 | Relationship between the mechanical Avionics Plate and the unfinished KiCad carrier PCB is unresolved until the KiCad files are uploaded. | Medium | Track in [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate); do not assume carrier shape or mounting until files are reviewed. | HAWK WORKS |
 
 ### 5.1 Open requirements / questions
 
 | ID | Open requirement / question | Owner / next step |
 |---|---|---|
-| OPEN-PAY-1 | Provide and review the top plate reference drawing (same outline, 100 × 70 mm oval, about 30 mm above Bottom Plate). | Jon Fortney / HawkWorks |
-| OPEN-PAY-2 | Measure a physical Bottom Plate and Avionics Plate against the model when hardware is available. | HawkWorks |
-| OPEN-PAY-3 | Record any electrical/grounding requirements for the plates if they become relevant. | HawkWorks |
-| OPEN-PAY-4 | Confirm how the KiCad carrier PCB relates to the mechanical Avionics Plate once its files are uploaded. | HawkWorks |
+| OPEN-PAY-1 | Provide and review the top plate reference drawing (same outline, 100 × 70 mm oval, about 30 mm above Bottom Plate). | Jon Fortney / HAWK WORKS |
+| OPEN-PAY-2 | Measure a physical Bottom Plate and Avionics Plate against the model when hardware is available. | HAWK WORKS |
+| OPEN-PAY-3 | Record any electrical/grounding requirements for the plates if they become relevant. | HAWK WORKS |
+| OPEN-PAY-4 | Confirm how the KiCad carrier PCB relates to the mechanical Avionics Plate once its files are uploaded. | HAWK WORKS |
 
 ## 6. Options & Decisions
 
@@ -250,10 +250,10 @@ Open items are tracked in §5.1 and repeated here as open requirements. No requi
 
 | ID | Open requirement / question | Owner / next step |
 |---|---|---|
-| OPEN-PAY-1 | Top plate reference drawing: supply and confirm outline/oval/mounting. | Jon Fortney / HawkWorks |
-| OPEN-PAY-2 | Physical measurement of plates and stack against the model. | HawkWorks |
-| OPEN-PAY-3 | Electrical or grounding requirements for plates (if any). | HawkWorks |
-| OPEN-PAY-4 | KiCad carrier PCB relation to mechanical Avionics Plate. | HawkWorks |
+| OPEN-PAY-1 | Top plate reference drawing: supply and confirm outline/oval/mounting. | Jon Fortney / HAWK WORKS |
+| OPEN-PAY-2 | Physical measurement of plates and stack against the model. | HAWK WORKS |
+| OPEN-PAY-3 | Electrical or grounding requirements for plates (if any). | HAWK WORKS |
+| OPEN-PAY-4 | KiCad carrier PCB relation to mechanical Avionics Plate. | HAWK WORKS |
 
 ## Change Log
 

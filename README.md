@@ -1,19 +1,25 @@
-![HawkWorks Payload Standard — exploded view of the Bottom Plate, sleeves, standoffs, M3 inserts and Avionics Plate](docs/images/hero_exploded.png)
+<div align="center">
+  <img src="assets/brand/banner.png" alt="HAWK WORKS Payload Standard — Bottom Plate, Avionics Plate, HW-610 / HW-620 / HW-630" width="100%">
+</div>
+
+![HAWK WORKS Payload Standard — exploded view of the Bottom Plate, sleeves, standoffs, M3 inserts and Avionics Plate](docs/images/hero_exploded.png)
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Standard v1.3" src="https://img.shields.io/badge/standard-v1.3-f0a23a?style=flat-square"></a>
-  <a href="standard.md"><img alt="Grid: 10 mm X-pattern" src="https://img.shields.io/badge/grid-10%20mm%20X--pattern-4f6d8c?style=flat-square"></a>
-  <img alt="Flight controller agnostic" src="https://img.shields.io/badge/FC-agnostic-4f6d8c?style=flat-square">
-  <a href="cad/"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-2f855a?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Standard v1.3" src="https://img.shields.io/badge/standard-v1.3-a51e36?style=flat-square"></a>
+  <a href="standard.md"><img alt="Grid: 10 mm X-pattern" src="https://img.shields.io/badge/grid-10%20mm%20X--pattern-1f2f5f?style=flat-square"></a>
+  <img alt="Flight controller agnostic" src="https://img.shields.io/badge/FC-agnostic-1f2f5f?style=flat-square">
+  <a href="cad/"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-a51e36?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <strong>The payload interface for the HawkWorks third-year drones.</strong><br>
-  Build a payload. Build an Avionics Plate for it. Bolt both onto any HawkWorks aircraft.<br>
+  <strong>The payload interface for the HAWK WORKS third-year drones.</strong><br>
+  Build a payload. Build an Avionics Plate for it. Bolt both onto any HAWK WORKS aircraft.<br>
   <a href="https://viterbo-hawkworks.github.io/payload-standard/"><strong>Open the interactive 3D viewer →</strong></a>
 </p>
 
 ---
+
+> **Part of HAWK WORKS.** This repository is part of Viterbo University's **HAWK WORKS** drone and avionics project stream. HAWK WORKS — *Holistic Alliances Whose Knowledge Will Offer Resources for Kickstarting Success* — is Viterbo's interdisciplinary innovation and capstone program; read [the program story](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/name-origin.md) and the [brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md).
 
 This is the payload standard used on the **HW-610 / HW-620 / HW-630** aircraft. The **Bottom Plate is the airframe's bottom plate**; the **Avionics Plate** mounts 11 mm above it. It is flight-controller agnostic — the reference build uses a [Holybro Pixhawk 6X](https://holybro.com/products/pixhawk-6x) because it is well documented, but nothing here requires one.
 
@@ -49,9 +55,9 @@ Full dimensions, IDs and notes: [`standard.md`](standard.md). For formal require
 
 ## 3D viewer
 
-[![HawkWorks Payload Standard 3D viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/payload-standard/)
+[![HAWK WORKS Payload Standard 3D viewer](docs/images/viewer-hero.png)](https://viterbo-hawkworks.github.io/payload-standard/)
 
-The interactive viewer from the shared [FortneyMFG hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) is live at **<https://viterbo-hawkworks.github.io/payload-standard/>**, with a self-contained offline copy at [`exports/payload-standard-viewer.html`](exports/payload-standard-viewer.html). It shows the reference assembly in 3D with layer toggles, an **Explode Avionics Plate** slider, click-to-inspect details, PNG/share controls, and an optional **Pixhawk 6X reference** layer with the official Holybro 6X module + Standard Baseboard v2A from [`pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference) sitting on the Avionics Plate (illustrative placement, not a fit check). See [`docs/viewer.md`](docs/viewer.md).
+The interactive viewer from the shared [FortneyMFG hardware-viewer](https://github.com/FortneyManufacturingLLC/hardware-viewer) is live at **<https://viterbo-hawkworks.github.io/payload-standard/>**, with a self-contained offline copy at [`exports/payload-standard-viewer.html`](exports/payload-standard-viewer.html). It is themed in Viterbo Navy and Red with the V-Hawk mascot, and shows the reference assembly in 3D with layer toggles, an **Explode Avionics Plate** slider, click-to-inspect details, PNG/share controls, and an optional **Pixhawk 6X reference** layer with the official Holybro 6X module + Standard Baseboard v2A from [`pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference) sitting on the Avionics Plate (illustrative placement, not a fit check). See [`docs/viewer.md`](docs/viewer.md).
 
 ## Grab the files
 
@@ -112,6 +118,7 @@ docs/provenance.md          Where the files came from and how the numbers were c
 .github/workflows/srs.yml   CI check: runs the engineering-standards SRS validator
 .github/workflows/pages.yml CI/deploy: builds and publishes the 3D viewer to GitHub Pages
 docs/images/                Hero render, viewer screenshot and schematic diagrams
+assets/brand/               HAWK WORKS banner, lockups, V-Hawk mascot, viewer wordmark/favicon, Viterbo signatures
 tools/generate_viewer_model.py   GLB generator for the payload standard
 tools/prepare_pixhawk6x_reference_glb.py  Transforms the 6X reference GLB for the viewer
 CHANGELOG.md                Version history
@@ -119,13 +126,32 @@ CHANGELOG.md                Version history
 
 ## Background
 
-HawkWorks' first-year drone teams built **HW-600** and **HW-800** to two different sets of requirements, and the payload team ("Team Guppy") had to build for both hardware setups. When the third-year systems-engineering drone section set out to build the HW-6XX aircraft, a common payload standard was a hard requirement.
+**HAWK WORKS** is Viterbo University's interdisciplinary innovation and capstone program: students and faculty from across campus identify real needs, design and build solutions, and move projects toward commercialization. Its name began as a nickname from Richard Harned, inspired by Lockheed's Skunk Works and Viterbo's V-Hawks; the backronym came later. Read [Name origin](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/name-origin.md).
 
-The idea is simple: build a payload, build an Avionics Plate to go with it if needed, test the pair on the bench, then bolt both onto any HawkWorks drone and fly. The diamond Avionics Plate keeps room left, right, front and back around the flight controller carrier; the wire cut-outs at both ends let cables stay a standard length from frame to frame.
+Within that program, the first-year drone teams built **HW-600** and **HW-800** to two different sets of requirements, and the payload team ("Team Guppy") had to build for both hardware setups. When the third-year systems-engineering drone section set out to build the HW-6XX aircraft, a common payload standard was a hard requirement.
+
+The idea is simple: build a payload, build an Avionics Plate to go with it if needed, test the pair on the bench, then bolt both onto any HAWK WORKS drone and fly. The diamond Avionics Plate keeps room left, right, front and back around the flight controller carrier; the wire cut-outs at both ends let cables stay a standard length from frame to frame.
 
 ## Related
 
 - [`pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference) — Pixhawk 6X / PAB carrier reference and the source of the 6X model shown in the optional viewer layer
 - [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — unfinished KiCad carrier PCB (KiCad files not uploaded yet)
 - [`hw-610`](https://github.com/viterbo-hawkworks/hw-610) · [`hw-620`](https://github.com/viterbo-hawkworks/hw-620) · [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft
-- [`hawkworks-handbook`](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program history, naming and fleet register
+- [`hawkworks-handbook`](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program history, naming, brand guide and fleet register
+
+## Brand and trademarks
+
+The HAWK WORKS name, Viterbo University name and logos, and V-Hawk mascot are Viterbo University trademarks. Brand use in this repository follows the 2021 Viterbo Brand Guidelines and is documented in the [HAWK WORKS brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md); the assets are not licensed under an open license. This organization is an interim, alumni-maintained record and is not yet an official Viterbo University account.
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/viterbo-university-logo-white.png">
+    <img src="assets/brand/viterbo-university-logo.png" width="140" alt="Viterbo University">
+  </picture>
+</p>
+<p align="center">
+  <sub><strong>HAWK WORKS</strong> · Holistic Alliances Whose Knowledge Will Offer Resources for Kickstarting Success<br>
+  Viterbo University · La Crosse, Wisconsin · <a href="https://www.viterbo.edu/academics/college-engineering-letters-sciences/school-stem/hawk-works">Program page</a> · <a href="https://github.com/viterbo-hawkworks/hawkworks-handbook">Handbook</a> · <a href="https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md">Brand guide</a></sub>
+</p>

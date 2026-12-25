@@ -1,6 +1,6 @@
 # AGENTS.md — working in this repository's CAD
 
-This file is for AI coding agents (Claude, etc.) and students who want to generate or modify Python CAD for the Viterbo HawkWorks Payload Standard.
+This file is for AI coding agents (Claude, etc.) and students who want to generate or modify Python CAD for the Viterbo HAWK WORKS Payload Standard.
 
 ## Read first
 

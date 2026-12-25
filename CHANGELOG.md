@@ -1,9 +1,18 @@
 # Changelog
 
+## Viterbo HAWK WORKS identity and themed viewer — 2026-12-25
+
+- Adopted the Viterbo University **HAWK WORKS** identity across the README and viewer:
+  - README opens with a HAWK WORKS banner (V-Hawk mascot, Viterbo Navy, 55° Flood Blue accent), uses the official **HAWK WORKS** styling and acronym, explains the program and name origin, and closes with the Viterbo University signature.
+  - Added `assets/brand/` with the banner, color and white stacked lockups, V-Hawk mascot, viewer wordmark/favicon, and Viterbo University signatures; retired the placeholder diamond marks under `docs/assets/`.
+  - `viewer.json` now passes the HAWK WORKS masthead lockup, favicon, `wordmark_width: 260` and the Viterbo Navy/Red `brand.theme` to the shared viewer. Masthead, headings, primary controls, kicker, stage mark and inspector accents now follow Viterbo's palette.
+  - Rebuilt `docs/index.html` and `exports/payload-standard-viewer.html` and refreshed `docs/images/viewer-hero.png`; docs updated in `docs/viewer.md` and the [brand guide](https://github.com/viterbo-hawkworks/hawkworks-handbook/blob/main/docs/brand.md).
+- Viterbo University and V-Hawk marks remain Viterbo University trademarks; see the brand guide's trademark section.
+
 ## Pixhawk 6X reference layer in viewer — 2026-12-25
 
 - Brought the Pixhawk 6X reference model into the payload-standard viewer from [`viterbo-hawkworks/pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference):
-  - New `models/pixhawk6x_reference.glb` derived from `pixhawk6x_basev2a.glb` (official Holybro 6X REV8 + Standard Baseboard v2A RC08) by `tools/prepare_pixhawk6x_reference_glb.py`: rotated +90° about Y, shifted so the module mounting pattern aligns with the Avionics Plate Ø6 holes and the baseboard sits above the plate; side bracket detached.
+  - New `models/pixhawk6x_reference.glb` derived from `pixhawk6x_basev2a.glb` (official Holybro 6X REV8 + Standard Baseboard v2A RC08) by `tools/prepare_pixhawk6x_reference_glb.py`: rotated −90° about Y (a 180° turn from the original +90° placement), shifted so the module mounting pattern aligns with the Avionics Plate Ø6 holes and the baseboard sits above the plate; side bracket detached.
   - `viewer.json` gains the optional **Pixhawk 6X reference** group with separate module and baseboard layers, which lift with the Avionics Plate in Explode; inspector cards added for module and baseboard parts; page text credits official CAD and notes placement is illustrative, not a fit check.
   - Rebuilt `docs/index.html` and `exports/payload-standard-viewer.html` (8.86 MB); refreshed `docs/images/viewer-hero.png` with the 6X mounted and exploded.
   - Documented the 6X layer, provenance and Holybro CAD rights note in `docs/viewer.md` and README.
@@ -12,7 +21,7 @@
 
 - Added a 3D viewer using the shared **FortneyManufacturingLLC/hardware-viewer**:
   - `tools/generate_viewer_model.py` builds `models/payload_standard.glb` (1.17 MB, 24,428 triangles) from the build123d CAD with layers Bottom Plate, Avionics Plate, Sleeves, Standoffs and M3 inserts.
-  - `viewer.json` configures the page with HawkWorks brand assets, layer toggles, an **Explode Avionics Plate** slider, inspector cards for every part, and outputs `docs/index.html` + `exports/payload-standard-viewer.html`.
+  - `viewer.json` configures the page with HAWK WORKS brand assets, layer toggles, an **Explode Avionics Plate** slider, inspector cards for every part, and outputs `docs/index.html` + `exports/payload-standard-viewer.html`.
   - Added `.github/workflows/pages.yml` calling the shared Pages workflow; screenshot in `docs/images/viewer-hero.png`; notes and rebuild steps in `docs/viewer.md`.
 - Documented GPL-3.0-only viewer embed in `LICENSES/GPL-3.0-only.txt` and `docs/viewer.md`.
 

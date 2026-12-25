@@ -1,4 +1,4 @@
-# HawkWorks Payload Standard
+# HAWK WORKS Payload Standard
 
 Version 1.3 · 2026-12-25
 
@@ -8,9 +8,9 @@ Version 1.3 · 2026-12-25
 
 ## 1. Background
 
-The first year of HawkWorks drones had two drone teams building HW-600 and HW-800 to different requirements and budgets. The payload team ("Team Guppy") had to build to two totally different hardware setups. When the third-year systems-engineering drone section (Jon Fortney as student instructor) set out to build the HW-6XX drones, a common payload standard was a hard requirement so that a payload could move between aircraft.
+The first year of HAWK WORKS drones had two drone teams building HW-600 and HW-800 to different requirements and budgets. The payload team ("Team Guppy") had to build to two totally different hardware setups. When the third-year systems-engineering drone section (Jon Fortney as student instructor) set out to build the HW-6XX drones, a common payload standard was a hard requirement so that a payload could move between aircraft.
 
-The intended workflow: build a payload, build an Avionics Plate for it if needed, test both on the bench, then bolt them onto any HawkWorks drone and fly.
+The intended workflow: build a payload, build an Avionics Plate for it if needed, test both on the bench, then bolt them onto any HAWK WORKS drone and fly.
 
 The standard is flight-controller agnostic. The reference build uses the Holybro Pixhawk 6X because it is well documented and open source; nothing requires a 6X.
 
