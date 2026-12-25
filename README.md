@@ -136,7 +136,7 @@ The idea is simple: build a payload, build an Avionics Plate to go with it if ne
 
 - [`pixhawk-6x-reference`](https://github.com/viterbo-hawkworks/pixhawk-6x-reference) — Pixhawk 6X / PAB carrier reference and the source of the 6X model shown in the optional viewer layer
 - [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — unfinished KiCad carrier PCB (KiCad files not uploaded yet)
-- [`hw-610`](https://github.com/viterbo-hawkworks/hw-610) · [`hw-620`](https://github.com/viterbo-hawkworks/hw-620) · [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft
+- [`hw-61x`](https://github.com/viterbo-hawkworks/hw-61x) · [`hw-62x`](https://github.com/viterbo-hawkworks/hw-62x) · [`hw-63x`](https://github.com/viterbo-hawkworks/hw-63x) — class repos for the HW-610, HW-620 and HW-630 aircraft
 - [`hawkworks-handbook`](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program history, naming, brand guide and fleet register
 
 ## Brand and trademarks
