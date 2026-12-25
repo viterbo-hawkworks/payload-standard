@@ -228,7 +228,7 @@ Verification types: **I** inspection/measurement of the STEP or CAD model, **T**
 
 | Interface / counterpart | Direction | Contract / requirement IDs | Counterpart repo/doc | Status / notes |
 |---|---|---|---|---|
-| Payload-to-airframe mechanical mount | provides | R-PAY-001, R-PAY-002, R-PAY-010 | `hw-610`, `hw-620`, `hw-630` READMEs (this org) | Reference geometry documented; physical check planned |
+| Payload-to-airframe mechanical mount | provides | R-PAY-001, R-PAY-002, R-PAY-010 | `hw-61x/hw-610`, `hw-62x/hw-620`, `hw-63x/hw-630` READMEs (this org) | Reference geometry documented; physical check planned |
 | Avionics Plate-to-Bottom Plate stack | provides | R-PAY-007, R-PAY-008 | `standard.md` §6; `exports/viterbo_payload_standard_assembly.step` | Reference stack in CAD verified |
 | KiCad carrier PCB | consumes / constrains | R-PAY-003, R-PAY-004 | [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) | KiCad files not uploaded; interface relation open (OPEN-PAY-4) |
 | CAD package and mount helper | provides | R-SW-001, R-SW-002, R-SW-003 | `cad/README.md`; `cad/AGENTS.md` | Verified by pytest |
