@@ -1,10 +1,10 @@
 # AGENTS.md — working in this repository's CAD
 
-This file is for AI coding agents (Claude, etc.) and students who want to generate or modify Python CAD for the Viterbo HawkWorks Payload & Avionics Plate Standard.
+This file is for AI coding agents (Claude, etc.) and students who want to generate or modify Python CAD for the Viterbo HawkWorks Payload Standard.
 
 ## Read first
 
-1. [`../standard.md`](../standard.md) — the combined standard: Part A Bottom Plate / payload interface, Part B Avionics Plate, and the shared stack/hardware.
+1. [`../standard.md`](../standard.md) - the Payload Standard: Part A Bottom Plate / payload interface, Part B Avionics Plate, and the shared stack/hardware.
 2. [`README.md`](README.md) — API and coordinate system (origin at plate centre, +Z up, mm).
 3. [`src/viterbo_payload_standard/dims.py`](src/viterbo_payload_standard/dims.py) — the single source of truth for every documented dimension.
 

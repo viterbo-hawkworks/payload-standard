@@ -1,4 +1,4 @@
-# HawkWorks Payload & Avionics Plate Standard
+# HawkWorks Payload Standard
 
 - **Document status:** Published — derived directly from the designer's original Fusion 360 files. Geometry is measured from the STEP export; items not present in the CAD are listed as open items.
 - **Version:** `v1.0` (2026-12-25)
@@ -6,15 +6,15 @@
 - **Executable model:** [`cad/`](cad/) (CadQuery package `viterbo_payload_standard`)
 - **Introduced by:** third-year HW-6XX project (HW-610 / HW-620 / HW-630)
 
-## 1. Scope — one standard, two sides of the same coin
+## 1. Scope — the payload standard includes the Avionics Plate
 
-The third-year HW-6XX project introduced a new **payload standard** and a new **avionics plate standard** together. They are documented here as one standard because they are designed, built, and used as one assembly (the Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware):
+The third-year HW-6XX project introduced a new **payload standard**. It covers the payload interface — the **Bottom Plate** and its diagonal mounting grid — together with the **Avionics Plate** that mounts above it as part of the same assembly. The Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware. The Avionics Plate is an integral part of this standard, not a separate one:
 
 - **Part A — Bottom Plate and payload interface** (`PAY-M-*`): the large plate and its diagonal mounting grid where payloads mount.
 - **Part B — Avionics Plate** (`AVP-M-*`): the smaller rounded-diamond plate that mounts above the Bottom Plate and carries the avionics-side cut-outs and hole patterns.
 - **Shared assembly stack and hardware** (`PAY-S-*`): the four cardinal standoff positions, sleeves, press-fit threaded standoffs, and M3 press-fit inserts that hold the two plates together.
 
-All dimensions are in millimetres and are measured directly from the original Fusion 360 STEP export. Unless marked **[TBC]**, values are direct measurements of the exported geometry. A requirement's ID keeps its prefix (`PAY-` for payload/Bottom Plate side, `AVP-` for Avionics Plate side).
+All dimensions are in millimetres and are measured directly from the original Fusion 360 STEP export. Unless marked **[TBC]**, values are direct measurements of the exported geometry. Requirement IDs keep their prefixes (`PAY-` for Parts A and the shared stack, `AVP-` for the Avionics Plate).
 
 ![Standard assembly — top view](docs/images/assembly_top.png)
 

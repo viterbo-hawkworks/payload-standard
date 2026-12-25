@@ -26,6 +26,6 @@ An earlier export at 02:16 on 2026-12-25 lacked the **two connector cut-outs in 
 - The exported CAD does not specify material, finish, tolerances, or manufacturing process — these remain open items (see `standard.md` §8 and `docs/status.md`).
 - Physical hardware has not been measured against the CAD model.
 
-## Repository consolidation
+## Repository history
 
-This repository was originally created as `payload-standard`; the Avionics Plate part of the standard briefly lived in a separate `avionics-plate-standard` repo on the same day. Because the two sides are one assembly and are used together, they were merged here and the repo was renamed `avionics-standards` on 2026-12-25. The former `avionics-plate-standard` repo is archived with a redirect note to this repository; requirement IDs (`PAY-*` and `AVP-*`) were kept unchanged.
+This repository is `payload-standard`, matching the name of the standard and the Fusion assembly. During setup on 2026-12-25 the Avionics Plate material briefly lived in a separate `avionics-plate-standard` repo and the combined repo was briefly named `avionics-standards`; both were brought back under the Payload Standard name the same day, with the Avionics Plate as Part B. The former `avionics-plate-standard` repo is archived with a redirect note. Requirement IDs (`PAY-*` and `AVP-*`) were kept unchanged.

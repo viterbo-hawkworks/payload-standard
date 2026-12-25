@@ -1,12 +1,12 @@
-# HawkWorks Payload & Avionics Plate Standards
+# HawkWorks Payload Standard
 
 **Status:** Published from the designer's original Fusion 360 files (corrected export, 2026-12-25 02:31). The `.step`, `.f3z`, and `.zip` in `source/` are the untouched design files.
 
-The third-year HW-6XX project (which produced **HW-610**, **HW-620**, and **HW-630**) introduced two things together: a **payload standard** and an **avionics plate standard**. They are two sides of the same coin — designed as one assembly, normally used together, and supplied together by their creator in the Fusion 360 model named *"Viterbo Payload Standard"*. This repository is their single home.
+The third-year HW-6XX project (which produced **HW-610**, **HW-620**, and **HW-630**) introduced the new **payload standard**. It covers the payload interface (**Bottom Plate**) and the **Avionics Plate** that mounts above it as one integrated assembly — the Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware. The Avionics Plate is part of the payload standard, not a separate standard.
 
-It contains:
+This repository is the home for the payload standard. It contains:
 
-1. the **combined specification** — [`standard.md`](standard.md): Part A (Bottom Plate / payload interface), Part B (Avionics Plate), and the shared stack/hardware;
+1. the **specification** — [`standard.md`](standard.md): Part A (Bottom Plate / payload interface), Part B (Avionics Plate), and the shared stack/hardware;
 2. **schematic drawings** in [`docs/images/`](docs/images/);
 3. the **parametric Python CAD package** in [`cad/`](cad/) that reproduces both plates and helps students/AI generate custom payload mounts;
 4. **downloadable exports** in [`exports/`](exports/) — STEP/STL files, a named assembly, and a CSV of all 41 mounting points;
@@ -14,13 +14,13 @@ It contains:
 
 ![Standard assembly — top view](docs/images/assembly_top.png)
 
-## The two sides of the coin
+## What the standard covers
 
-| Side | Part | What it is |
-|---|---|---|
-| **Payload interface** (Part A) | **Bottom Plate** | 380 × 480 × 3 mm plate at z = −3..0 carrying the **41-point diagonal mounting grid** (21 inner M3 press-fit nut seats + 20 outer Ø3.0 holes), four Ø5.4 standoff holes on the ±100 axes, four Ø6 centre holes, and the two connector cut-outs. |
-| **Avionics plate** (Part B) | **Avionics Plate** | Rounded 45° diamond (210 mm tip-to-tip, R5 tips), 3 mm thick, at z = 11..14. Carries the same two connector cut-outs aligned in plan, four Ø3 mounting holes, a 4 × Ø6 hole pattern and a 4 × Ø2 hole pattern. |
-| **Shared stack** | 4 × sleeves, 4 × standoffs, 21 × inserts | Sleeves OD 10 / ID 5.5 × 11 mm at (±100, 0), (0, ±100) set the 11 mm gap; 4 × McMaster-Carr **93090A646** press-fit threaded standoffs (M3 × 0.5, 5.4 mm OD, 14 mm class) from below; 21 × McMaster-Carr **95117A499** M3 press-fit nuts in the inner grid seats. |
+| Part | What it is |
+|---|---|
+| **Part A — Bottom Plate** (payload interface) | 380 × 480 × 3 mm plate at z = −3..0 carrying the **41-point diagonal mounting grid** (21 inner M3 press-fit nut seats + 20 outer Ø3.0 holes), four Ø5.4 standoff holes on the ±100 axes, four Ø6 centre holes, and the two connector cut-outs. |
+| **Part B — Avionics Plate** | Rounded 45° diamond (210 mm tip-to-tip, R5 tips), 3 mm thick, at z = 11..14. Carries the same two connector cut-outs aligned in plan, four Ø3 mounting holes, a 4 × Ø6 hole pattern and a 4 × Ø2 hole pattern. |
+| **Shared stack** | 4 × sleeves (OD 10 / ID 5.5 × 11 mm) at (±100, 0), (0, ±100) set the 11 mm gap; 4 × McMaster-Carr **93090A646** press-fit threaded standoffs (M3 × 0.5, 5.4 mm OD, 14 mm class) from below; 21 × McMaster-Carr **95117A499** M3 press-fit nuts in the inner grid seats. |
 
 The **corrected 02:31 export** includes the two connector cut-outs in the **Bottom Plate** (matching the ones in the Avionics Plate, aligned in plan):
 - **Ellipse 35 × 15 mm** centred at **(0, +80)**
@@ -75,7 +75,7 @@ export_step(puck, "puck.step")
 
 | Path | Contents |
 |---|---|
-| [`standard.md`](standard.md) | Combined specification: Bottom Plate, Avionics Plate, stack and hardware |
+| [`standard.md`](standard.md) | Specification: Bottom Plate / payload interface, Avionics Plate, stack and hardware |
 | [`docs/images/`](docs/images/) | Schematic top views (Bottom Plate, Avionics Plate, assembly) and stack-up section |
 | [`docs/provenance.md`](docs/provenance.md) | Source files and extraction notes |
 | [`docs/status.md`](docs/status.md) | What is complete, what is still open, and questions for the team |
@@ -86,10 +86,10 @@ export_step(puck, "puck.step")
 
 ## Repository history
 
-The payload side and avionics plate side were briefly split across two repos (`payload-standard` and `avionics-plate-standard`) when the org was first set up on 2026-12-25. They were consolidated here as `avionics-standards` the same day because they are one design and are used together; the former `avionics-plate-standard` repo is archived with a redirect note. Requirement IDs (`PAY-*` and `AVP-*`) were kept unchanged.
+The repository is `payload-standard`, matching the name of the standard and the Fusion assembly. For part of 2026-12-25 a second repo (`avionics-plate-standard`) was split out and the main repo was briefly renamed `avionics-standards`; by the end of the day everything was reunited here as the single **Payload Standard**, with the Avionics Plate as Part B. The former `avionics-plate-standard` repo is archived with a redirect note. Requirement IDs (`PAY-*` and `AVP-*`) were kept unchanged.
 
 ## Related repositories
 
 - [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the **unfinished KiCad carrier PCB** (a separate PCB project; its KiCad files have not been uploaded yet — the mechanical plates above come from the original Fusion 360 files)
-- [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — aircraft built to these standards
+- [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — aircraft built to this standard
 - [HawkWorks Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context

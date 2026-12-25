@@ -10,8 +10,8 @@
 - [x] **Avionics Plate** dimensions documented: rounded 45° diamond outline, thickness, 4 mounting holes, 2 connector cut-outs, 4 × Ø6 holes, 4 × Ø2 holes
 - [x] Shared stack/hardware documented (sleeves OD 10 / ID 5.5 × 11; standoffs 5.4 OD; z levels)
 - [x] Corrected export (02:31) archived; the earlier 02:16 export lacked the two Bottom Plate connector cut-outs and is superseded
-- [x] Combined specification in [`../standard.md`](../standard.md) (`PAY-M-*`, `AVP-M-*`, `PAY-S-*`)
-- [x] Single combined repository (`avionics-standards`); former `avionics-plate-standard` repo archived with redirect note
+- [x] Specification in [`../standard.md`](../standard.md) (`PAY-M-*`, `AVP-M-*`, `PAY-S-*`)
+- [x] Single repository (`payload-standard`); former `avionics-plate-standard` repo archived with redirect note
 - [x] Parametric CadQuery package, tests, example ([`../cad/`](../cad/))
 - [x] Schematic figures ([`images/`](images/))
 - [x] STEP/STL/CSV exports ([`../exports/`](../exports/))
