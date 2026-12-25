@@ -1,68 +1,58 @@
 # HawkWorks Payload Standard
 
-**Status:** Published from the designer's original Fusion 360 files (corrected export, 2026-12-25 02:31). The `.step`, `.f3z`, and `.zip` in `source/` are the untouched design files.
+The payload standard for the HawkWorks third-year drones (HW-610 / HW-620 / HW-630). It defines the mounting grid on the airframe's bottom plate and the Avionics Plate that sits above it.
 
-The third-year HW-6XX project (which produced **HW-610**, **HW-620**, and **HW-630**) introduced the new **payload standard**. It covers the payload interface (**Bottom Plate**) and the **Avionics Plate** that mounts above it as one integrated assembly — the Fusion 360 model is named *"Viterbo Payload Standard"* and contains both plates and their shared hardware. The Avionics Plate is part of the payload standard, not a separate standard.
+The standard does not care which flight controller you use. The reference build uses a [Holybro Pixhawk 6X](https://holybro.com/products/pixhawk-6x) because it is well documented and open, but a 6X is not required.
 
-The standard is **flight-controller agnostic** (it does not require a Pixhawk 6X), although the reference design was built around the well-documented Holybro Pixhawk 6X. The Fusion assembly is the **reference design**: the actual required rules are the locked M3 X-pattern on a 10 mm grid with required hole positions, while plate sizes, cut-out shapes, and mounting hardware are mostly reference choices. The **Bottom Plate is the airframe's bottom plate** — payloads mount directly into its M3 holes with no specified standoffs. See [What is actually required vs reference](standard.md#2-what-is-actually-required-normative-vs-reference).
+The original Fusion 360 assembly and exports are in [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/): a Bottom Plate, an Avionics Plate, four sleeves, four press-fit standoffs, and 21 M3 press-fit inserts. Everything in [`cad/`](cad/) builds the same geometry in CadQuery and adds helpers for making payload mounts.
 
-This repository is the home for the payload standard. It contains:
+![Reference assembly, top view](docs/images/assembly_top.png)
 
-1. the **specification** — [`standard.md`](standard.md): Part A (Bottom Plate / payload interface), Part B (Avionics Plate), and the shared stack/hardware;
-2. **schematic drawings** in [`docs/images/`](docs/images/);
-3. the **parametric Python CAD package** in [`cad/`](cad/) that reproduces both plates and helps students/AI generate custom payload mounts;
-4. **downloadable exports** in [`exports/`](exports/) — STEP/STL files, a named assembly, and a CSV of all 41 mounting points;
-5. the **original Fusion 360 export** (`.step`, `.f3z`, `.zip`) in [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/).
+## The short version
 
-![Standard assembly — top view](docs/images/assembly_top.png)
+- **Payload mounting:** M3 holes in an X pattern on a 10 mm grid. Holes are 14.142 mm apart along the diagonal (10√2). Hole positions are fixed — the pattern was used on three drones. Use as many holes as fit your frame; there is no fixed minimum or maximum (the reference stops at 200 × 200 mm).
+- **Bottom Plate:** this is the airframe's bottom plate. It is normally 3 mm carbon-fibre sheet. The 380 × 480 mm reference plate is just the size of the sheet that was bought — not a fixed standard size, and 3 mm is only a default thickness. The M3 payload holes have no standoffs; screw length depends on what you are mounting.
+- **Avionics Plate:** sits 11 mm above the bottom plate (measured from the bottom plate's top face), mounted on the four cardinal holes at 100 mm from centre. The 11 mm gap and the hole positions are required; how you hold the spacing is up to you. The reference uses sleeves with press-fit threaded standoffs.
+- **Avionics Plate shape:** reference shape is a rounded 45° diamond with mounting holes 100 mm forward/back/left/right of centre. The shape leaves room around the carrier. Material is whatever you want to make the plate from.
+- **Wire cut-outs:** both plates have the same two cut-outs, lined up. The oval toward +Y is for general wiring; the rounded rectangle toward −Y is for big servo connectors. Having them match lets cables be a standard length regardless of frame.
+- **4 × Ø6 mm holes** at (±12.2, ±15.7) mm: pass-through and tool access for moving a Pixhawk 6X between carriers. Required on any bottom plate that might have a 6X above it; recommended on an Avionics Plate that might have a 6X on a baseboard above it (not needed if the Avionics Plate is the baseboard).
+- **4 × Ø2 mm holes** on the Avionics Plate: convenience pattern for the standard Holybro baseboard. Use whatever fits your flight controller.
+- **M3 press-fit inserts:** recommended for grid holes that end up under the Avionics Plate — otherwise you have to hold a nut behind a mounted plate. Not required. The reference has inserts in the 21 covered holes.
+- **Top plate reference:** ~3 mm acrylic/plexiglass, same outline, with a 100 × 70 mm oval above the flight controller. Sits about 30 mm above the bottom plate. Recommended only; the drawing is not in the repo yet.
 
-## What the standard covers
+Full dimensions and the required-vs-reference breakdown are in [`standard.md`](standard.md).
 
-| Part | What it is |
+## Files
+
+| Path | Contents |
 |---|---|
-| **Part A — Bottom Plate** (payload interface) | 380 × 480 × 3 mm plate at z = −3..0 carrying the **41-point diagonal mounting grid** (21 inner M3 press-fit nut seats + 20 outer Ø3.0 holes), four Ø5.4 standoff holes on the ±100 axes, four Ø6 centre holes, and the two connector cut-outs. |
-| **Part B — Avionics Plate** | Rounded 45° diamond (210 mm tip-to-tip, R5 tips), 3 mm thick, at z = 11..14. Carries the same two connector cut-outs aligned in plan, four Ø3 mounting holes, a 4 × Ø6 hole pattern and a 4 × Ø2 hole pattern. |
-| **Shared stack** | 4 × sleeves (OD 10 / ID 5.5 × 11 mm) at (±100, 0), (0, ±100) set the 11 mm gap; 4 × McMaster-Carr **93090A646** press-fit threaded standoffs (M3 × 0.5, 5.4 mm OD, 14 mm class) from below; 21 × McMaster-Carr **95117A499** M3 press-fit nuts in the inner grid seats. |
+| [`standard.md`](standard.md) | Dimensions, what is required, and what is just the reference design |
+| [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/) | Untouched `.step`, `.f3z` and `.zip` exports plus SHA-256 checksums |
+| [`cad/`](cad/) | CadQuery package `viterbo_payload_standard`, tests, and an example mount |
+| [`exports/`](exports/) | Generated STEP/STL files, the full assembly, and `standard_points.csv` |
+| [`docs/images/`](docs/images/) | Top-view diagrams and a stack-up section |
+| [`docs/status.md`](docs/status.md) | What is done and what is still uncertain |
+| [`docs/provenance.md`](docs/provenance.md) | Where the files came from and how dimensions were checked |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
-The **corrected 02:31 export** includes the two connector cut-outs in the **Bottom Plate** (matching the ones in the Avionics Plate, aligned in plan):
-- **Ellipse 35 × 15 mm** centred at **(0, +80)**
-- **Rounded slot 50 × 20 mm, R5 corners** centred at **(0, −55)**
+## Making a payload mount
 
-### Where to read the requirements
-
-- **[What is actually required vs reference](standard.md#2-what-is-actually-required-normative-vs-reference)**
-- **[Part A — Bottom Plate / payload interface](standard.md#part-a-bottom-plate-and-payload-interface)** (`PAY-M-001..009`)
-- **[Part B — Avionics Plate](standard.md#part-b-avionics-plate)** (`AVP-M-001..008`)
-- **[Reference assembly stack and hardware](standard.md#6-reference-assembly-stack-and-hardware)** (`PAY-S-001..004`)
-- **[Top plate reference](standard.md#7-top-plate-reference-drawing-not-yet-supplied)** — reference-only drawing described by the creator; not in the supplied Fusion export yet
-
-## Quick downloads (generated from the Python CAD)
-
-| File | Description |
-|---|---|
-| [`exports/bottom_plate.step`](exports/bottom_plate.step) / [`.stl`](exports/bottom_plate.stl) | Corrected Bottom Plate |
-| [`exports/avionics_plate.step`](exports/avionics_plate.step) / [`.stl`](exports/avionics_plate.stl) | Avionics Plate |
-| [`exports/spacer_sleeve.step`](exports/spacer_sleeve.step) | Sleeve/spacer OD 10 / ID 5.5 × 11 mm |
-| [`exports/viterbo_payload_standard_assembly.step`](exports/viterbo_payload_standard_assembly.step) | Full named assembly |
-| [`exports/standard_points.csv`](exports/standard_points.csv) | All 41 grid mounting points (label, kind, x, y) |
-| [`exports/examples/example_payload_puck.step`](exports/examples/example_payload_puck.step) | Example custom payload mount |
-
-## Adding a payload / making a mount
-
-For computer-science students and AI agents: you do **not** need to redraw the standard. Use the Python CAD helpers:
+The Python package installs from `cad/`:
 
 ```powershell
 cd cad
 python -m pip install -e .
 python -m viterbo_payload_standard info                  # print dimensions
 python -m viterbo_payload_standard points --kind hole   # the 20 exposed outer M3 holes
-python examples/make_example_mount.py                  # example payload puck
+python examples/make_example_mount.py                  # sample 40 mm puck
 ```
 
-```python
-from viterbo_payload_standard import standard_points, mount_plate, export_step, export_stl
+From Python:
 
-holes = standard_points("hole")   # 20 exposed outer points: (±60..±100, ±60..±100)
+```python
+from viterbo_payload_standard import standard_points, mount_plate, export_step
+
+holes = standard_points("hole")   # 20 outer grid points not covered by the Avionics Plate
 puck = mount_plate(
     circle_diameter=40, thickness=5, center=(80, 80),
     mount_points=[(80, 80)],
@@ -71,29 +61,10 @@ puck = mount_plate(
 export_step(puck, "puck.step")
 ```
 
-- Read [`cad/README.md`](cad/README.md) for the API and coordinate system.
-- Read [`cad/AGENTS.md`](cad/AGENTS.md) (also [`cad/CLAUDE.md`](cad/CLAUDE.md)) before letting an AI agent modify the CAD.
-- `python -m pytest -q` inside `cad/` checks the Python model against volumes/bboxes from the original Fusion 360 export.
+`mount_plate` also accepts `width`/`depth`, `outline_polygon`, and arbitrary `extra_holes`. See [`cad/README.md`](cad/README.md) for the API and coordinate system. AI agents should also read [`cad/AGENTS.md`](cad/AGENTS.md). Run `python -m pytest -q` in `cad/` after changing anything; the tests check the plates against the original STEP volumes.
 
-## Repository contents
+## Related repos
 
-| Path | Contents |
-|---|---|
-| [`standard.md`](standard.md) | Specification: Bottom Plate / payload interface, Avionics Plate, stack and hardware |
-| [`docs/images/`](docs/images/) | Schematic top views (Bottom Plate, Avionics Plate, assembly) and stack-up section |
-| [`docs/provenance.md`](docs/provenance.md) | Source files and extraction notes |
-| [`docs/status.md`](docs/status.md) | What is complete, what is still open, and questions for the team |
-| [`source/fusion-export-2026-12-25/`](source/fusion-export-2026-12-25/) | Untouched original `.step`, `.f3z`, `.zip` exports + checksums |
-| [`cad/`](cad/) | CadQuery package `viterbo_payload_standard` + tests + example |
-| [`exports/`](exports/) | Generated STEP/STL/CSV files ready to download |
-| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
-
-## Repository history
-
-The repository is `payload-standard`, matching the name of the standard and the Fusion assembly. For part of 2026-12-25 a second repo (`avionics-plate-standard`) was split out and the main repo was briefly renamed `avionics-standards`; by the end of the day everything was reunited here as the single **Payload Standard**, with the Avionics Plate as Part B. The former `avionics-plate-standard` repo is archived with a redirect note. Requirement IDs (`PAY-*` and `AVP-*`) were kept unchanged.
-
-## Related repositories
-
-- [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — the **unfinished KiCad carrier PCB** (a separate PCB project; its KiCad files have not been uploaded yet — the mechanical plates above come from the original Fusion 360 files)
-- [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — aircraft built to this standard
-- [HawkWorks Handbook](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program context
+- [`avionics-plate`](https://github.com/viterbo-hawkworks/avionics-plate) — unfinished KiCad carrier PCB; KiCad files not uploaded yet
+- [`hw-610`](https://github.com/viterbo-hawkworks/hw-610), [`hw-620`](https://github.com/viterbo-hawkworks/hw-620), [`hw-630`](https://github.com/viterbo-hawkworks/hw-630) — the aircraft this was built for
+- [`hawkworks-handbook`](https://github.com/viterbo-hawkworks/hawkworks-handbook) — program history and fleet index

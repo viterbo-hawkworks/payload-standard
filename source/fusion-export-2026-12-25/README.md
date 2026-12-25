@@ -1,6 +1,6 @@
 # Fusion 360 export — 2026-12-25 (corrected, 02:31)
 
-These are the original, untouched files exported from Fusion 360 by the designer for the **Viterbo Payload Standard** assembly. They are the primary source for the payload and avionics plate dimensions in this repository.
+These are the original, untouched files exported from Fusion 360 for the **Viterbo Payload Standard** assembly. They are the source for the payload and avionics plate dimensions in this repository.
 
 | File | Size | What it is |
 |---|---:|---|
@@ -27,4 +27,4 @@ Both plates now have these cut-outs, aligned in plan. The dimensions in `standar
 
 ## Provenance
 
-Provided by Jon Fortney (creator) on 2026-12-25. These files are archived unmodified; do not overwrite them. Extracted dimensions and derived models live elsewhere in the repository.
+Provided by Jon Fortney on 2026-12-25. These files are archived unmodified; do not overwrite them. Extracted dimensions and derived models live elsewhere in the repository.

@@ -21,7 +21,7 @@ CadQuery 2.4+ (currently tested with 2.8.0 / OCP 7.9). Python 3.10+.
 
 ## Rules
 
-- **Never change the default dimensions in `dims.py` without updating `standard.md` and the tests.** The defaults reproduce the designer's original Fusion 360 STEP export:
+- **Never change the default dimensions in `dims.py` without updating `standard.md` and the tests.** The defaults reproduce the original Fusion 360 STEP export:
   - Bottom Plate volume ≈ 541,330.29 mm³ (with connector cut-outs), bbox 380 × 480 × 3 at z = −3..0.
   - Avionics Plate volume ≈ 64,086.68 mm³, bbox 210 × 210 × 3 at z = 11..14.
 - **Backwards-compatible helpers:** new mounts should call `mount_plate`, `standard_points`, and export helpers rather than hard-coding hole coordinates. Use `standard_points("hole")` for the 20 exposed outer M3 mounting holes; use `standard_points("insert")` for the 21 inner press-fit-nut points.

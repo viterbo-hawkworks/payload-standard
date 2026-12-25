@@ -2,7 +2,7 @@
 
 Python (CadQuery) models for the **Viterbo Payload Standard**: the Bottom Plate, the Avionics Plate, the sleeve spacers, and simplified envelopes of the purchased standoffs and M3 press-fit nuts. It also includes helpers for making **custom payload mounts** that bolt to the standard's mounting grid.
 
-This package is the executable companion to [`../standard.md`](../standard.md). The geometry comes from the designer's original Fusion 360 export, corrected 2026-12-25 02:31 (the export that includes the two connector holes in the Bottom Plate).
+This package is the executable companion to [`../standard.md`](../standard.md). The geometry comes from the original Fusion 360 export, corrected 2026-12-25 02:31 (the export that includes the two wire cut-outs in the Bottom Plate).
 
 ## Install
 
@@ -106,9 +106,9 @@ python -m pytest -q
 
 The tests check the CadQuery plates against the volumes and bounding boxes extracted from the original STEP export (corrected Bottom Plate = 541,330.3 mm³; Avionics Plate = 64,086.7 mm³) and exercise the point and mount helpers.
 
-## Limitations / honest notes
+## Notes
 
-- Purchased hardware (standoffs, inserts) is represented by simplified envelopes without threads; buy the real McMaster parts for builds.
+- Purchased hardware (standoffs, inserts) is shown as simplified envelopes without threads; buy the real McMaster parts for builds.
 - Screws/fasteners are not modelled. The four top M3 screws through the Avionics Plate into the press-fit standoffs are implied by the design but were not in the Fusion export.
-- No materials, tolerances, or manufacturing process were specified in the export; see [`../../standard.md`](../../standard.md) open questions.
-- The earlier 02:16 export is superseded; its Bottom Plate lacked the two connector cut-outs.
+- Materials and tolerances are not fixed by the standard; the Avionics Plate material is up to you. See [`../standard.md`](../standard.md#8-materials-tolerances).
+- The earlier 02:16 export is superseded; its Bottom Plate lacked the two wire cut-outs.
