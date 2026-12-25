@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3 — 2026-12-25
+
+- Avionics Plate material is unrestricted: use whatever you want to make it from.
+- Rewrote README/spec/status in plainer language; removed meta commentary and references to a "creator".
+- No CAD geometry changes.
+
 ## v1.2 — 2026-12-25
 
 - Hole positions/spacing marked required (locked; three drones built to them). Number/extent of holes still flexible by frame.

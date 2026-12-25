@@ -1,6 +1,6 @@
 # HawkWorks Payload Standard
 
-Version 1.2 · 2026-12-25
+Version 1.3 · 2026-12-25
 
 - Reference CAD: [`source/fusion-export-2026-12-25/Viterbo Payload Standard.step`](source/fusion-export-2026-12-25/Viterbo%20Payload%20Standard.step) (corrected export, 02:31)
 - Original files: `.step`, `.f3z`, `.zip` in the same folder
@@ -110,7 +110,8 @@ Not included in the Fusion export supplied so far; described from memory:
 
 ## 9. Versions
 
-- **v1.2** (2026-12-25): hole positions marked required/locked; 4 × Ø6 holes serve access and pass-through; 11 mm likely tied to the 14 mm standoff; top plate ~3 mm plexi; Bottom Plate is the airframe bottom plate with no payload standoffs; Avionics Plate material is open; removed carrier variant as a requirement.
+- **v1.3** (2026-12-25): Avionics Plate material is unrestricted — whatever you want to make it from (bottom plate carbon-fibre reference and top plate ~3 mm acrylic noted); doc wording tightened. No geometry changes.
+- **v1.2** (2026-12-25): hole positions marked required/locked; 4 × Ø6 holes serve access and pass-through; 11 mm likely tied to the 14 mm standoff; top plate ~3 mm plexi; Bottom Plate is the airframe bottom plate with no payload standoffs; removed carrier variant as a requirement.
 - **v1.1** (2026-12-25): added design intent and separated required from reference items; added top plate description.
 - **v1.0** (2026-12-25): first version from the corrected Fusion 360 export (02:31); Bottom Plate and Avionics Plate in one document.
 
