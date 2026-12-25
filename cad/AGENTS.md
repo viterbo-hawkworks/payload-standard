@@ -17,7 +17,7 @@ python -m pip install -e .
 python -m pytest -q
 ```
 
-CadQuery 2.4+ (currently tested with 2.8.0 / OCP 7.9). Python 3.10+.
+build123d 0.15+ (tested with 0.15.0). Python 3.10+.
 
 ## Rules
 

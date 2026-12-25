@@ -1,0 +1,13 @@
+name: SRS validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  srs:
+    uses: FortneyManufacturingLLC/engineering-standards/.github/workflows/srs-validate.yml@main
+    with:
+      srs-path: docs/SRS.md
+      profile: compact

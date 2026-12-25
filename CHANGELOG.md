@@ -1,5 +1,11 @@
 # Changelog
 
+## CAD migration and SRS — 2026-12-25
+
+- Ported the CAD package in `cad/` from CadQuery to **build123d** (`build123d>=0.15`). Geometry and public Python API are unchanged; `bottom_plate`, `avionics_plate`, `mount_plate`, etc. now return build123d objects. Regenerated all exports/STEP/STL files and example puck from build123d; tests pass 7/7.
+- Added the compact **SRS** at `docs/SRS.md` following Fortney Manufacturing `engineering-standards` (16 requirements, sources/rationale, verification map, evidence status, options, risks, traceability, hazards). `validate_srs.py --profile compact docs/SRS.md` passes with 0 errors/warnings; CI workflow `.github/workflows/srs.yml` added.
+- Updated README badge/docs to build123d and linked the SRS.
+
 ## v1.3 — 2026-12-25
 
 - Avionics Plate material is unrestricted: use whatever you want to make it from.
@@ -28,5 +34,5 @@
 ## v1.0 — 2026-12-25
 
 - First version from the corrected Fusion 360 export (02:31): Bottom Plate 380 × 480 × 3 mm with 41-point diagonal grid, 21 inner M3 insert seats, 20 outer Ø3.0 holes, four Ø5.4 standoff holes, four Ø6.0 centre holes, and the two wire cut-outs; Avionics Plate rounded diamond 210 × 210 × 3 mm at z = 11..14 with matching cut-outs and hole patterns.
-- Added CadQuery package `cad/`, generated exports, diagrams, provenance.
+- Added build123d package `cad/`, generated exports, diagrams, provenance.
 - Avionics Plate lives in the same `payload-standard` repo; former `avionics-plate-standard` repo archived.

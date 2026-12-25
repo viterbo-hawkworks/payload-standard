@@ -4,7 +4,7 @@
   <a href="CHANGELOG.md"><img alt="Standard v1.3" src="https://img.shields.io/badge/standard-v1.3-f0a23a?style=flat-square"></a>
   <a href="standard.md"><img alt="Grid: 10 mm X-pattern" src="https://img.shields.io/badge/grid-10%20mm%20X--pattern-4f6d8c?style=flat-square"></a>
   <img alt="Flight controller agnostic" src="https://img.shields.io/badge/FC-agnostic-4f6d8c?style=flat-square">
-  <a href="cad/"><img alt="CAD: CadQuery" src="https://img.shields.io/badge/CAD-CadQuery-2f855a?style=flat-square"></a>
+  <a href="cad/"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-2f855a?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ This is the payload standard used on the **HW-610 / HW-620 / HW-630** aircraft. 
 | Sleeves, standoffs, inserts, screws | Reference hardware | Sleeves OD 10 / ID 5.5 × 11 mm; McMaster-Carr 93090A646 standoffs; 95117A499 M3 inserts |
 | Top plate | Reference only | ~3 mm acrylic, same outline, 100 × 70 mm oval above the FC, about 30 mm above the Bottom Plate |
 
-Full dimensions, IDs and notes: [`standard.md`](standard.md).
+Full dimensions, IDs and notes: [`standard.md`](standard.md). For formal requirements, verification and traceability, see [`docs/SRS.md`](docs/SRS.md).
 
 | Bottom Plate (reference) | Avionics Plate (reference) |
 |:--:|:--:|
@@ -91,10 +91,12 @@ export_step(puck, "puck.step")
 ```
 standard.md                 Full specification: dimensions, required vs reference, stack, top plate
 source/                     Original Fusion 360 .step / .f3z / .zip + SHA-256 checksums
-cad/                        CadQuery package, tests, example mount, hero render script
+cad/                        build123d package, tests, example mount, hero render script
 exports/                    Generated STEP/STL files, assembly, standard_points.csv
 docs/status.md              What is done and what is still open
+docs/SRS.md                 Requirements SRS (Fortney Manufacturing compact profile, validated)
 docs/provenance.md          Where the files came from and how the numbers were checked
+.github/workflows/srs.yml   CI check: runs the engineering-standards SRS validator
 docs/images/                Hero render and schematic diagrams
 CHANGELOG.md                Version history
 ```

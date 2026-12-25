@@ -67,25 +67,25 @@ def build_layers():
     # back-to-front layer order
     layers = []
 
-    bottom = translate(tessellate(bottom_plate().val(), 0.3, 0.3), 0, 0, 0)
+    bottom = translate(tessellate(bottom_plate(), 0.3, 0.3), 0, 0, 0)
     layers.append(("Bottom Plate", [(bottom, np.array([0.39, 0.45, 0.53]))]))
 
     middle = []
-    ins = tessellate(press_fit_insert_simplified().val(), 0.12, 0.25)
+    ins = tessellate(press_fit_insert_simplified(), 0.12, 0.25)
     for p in BP.insert_points():
         middle.append((translate(ins, p.x, p.y, 0.0), np.array([1.0, 0.62, 0.20])))
-    standoff = tessellate(standoff_simplified().val(), 0.12, 0.25)
+    standoff = tessellate(standoff_simplified(), 0.12, 0.25)
     for p in BP.standoff_points():
         middle.append((translate(standoff, p[0], p[1], 0.0), np.array([0.86, 0.63, 0.32])))
     layers.append(("Inserts & standoffs", middle))
 
     sleeves = []
-    sleeve = tessellate(spacer_sleeve().val(), 0.15, 0.25)
+    sleeve = tessellate(spacer_sleeve(), 0.15, 0.25)
     for p in BP.standoff_points():
         sleeves.append((translate(sleeve, p[0], p[1], 18.0), np.array([0.72, 0.80, 0.89])))
     layers.append(("Sleeves", sleeves))
 
-    avionics = translate(tessellate(avionics_plate().val(), 0.22, 0.28), 0, 0, 70.0)
+    avionics = translate(tessellate(avionics_plate(), 0.22, 0.28), 0, 0, 70.0)
     layers.append(("Avionics Plate", [(avionics, np.array([0.74, 0.83, 0.94]))]))
     return layers
 

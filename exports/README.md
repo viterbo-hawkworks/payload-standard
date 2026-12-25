@@ -1,6 +1,6 @@
 # Generated exports
 
-These files are generated from the CadQuery model in [`../cad/`](../cad/) and checked into git so they can be downloaded without running Python. To regenerate them:
+These files are generated from the build123d model in [`../cad/`](../cad/) and checked into git so they can be downloaded without running Python. To regenerate them:
 
 ```powershell
 cd ../cad

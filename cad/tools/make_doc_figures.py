@@ -1,6 +1,6 @@
 """Generate documentation schematic figures for the standard.
 
-Run from cad/ (needs matplotlib and shapely, which ship with many CadQuery installs):
+Run from cad/ (needs matplotlib and shapely, if not already installed):
 
     python tools/make_doc_figures.py
 

@@ -1,12 +1,12 @@
 # Parametric CAD — Viterbo HawkWorks Payload Standard
 
-Python (CadQuery) models for the **Viterbo Payload Standard**: the Bottom Plate, the Avionics Plate, the sleeve spacers, and simplified envelopes of the purchased standoffs and M3 press-fit nuts. It also includes helpers for making **custom payload mounts** that bolt to the standard's mounting grid.
+Python (build123d) models for the **Viterbo Payload Standard**: the Bottom Plate, the Avionics Plate, the sleeve spacers, and simplified envelopes of the purchased standoffs and M3 press-fit nuts. It also includes helpers for making **custom payload mounts** that bolt to the standard's mounting grid.
 
 This package is the executable companion to [`../standard.md`](../standard.md). The geometry comes from the original Fusion 360 export, corrected 2026-12-25 02:31 (the export that includes the two wire cut-outs in the Bottom Plate).
 
 ## Install
 
-Requires Python 3.10+ and [CadQuery](https://cadquery.readthedocs.io/) 2.4+.
+Requires Python 3.10+ and [build123d](https://build123d.readthedocs.io/) 0.15+.
 
 ```powershell
 cd cad
@@ -68,7 +68,7 @@ For a rectangle or polygon mount, see `mount_plate(...)` in [`src/viterbo_payloa
 | `spacer_sleeve()` | Sleeve/spacer between plates: OD 10, ID 5.5, length 11 mm. |
 | `standoff_simplified()` | Simplified envelope of 4 × McMaster-Carr **93090A646** press-fit threaded standoffs (M3 × 0.5, 5.4 mm OD, 14 mm class). Threads not modelled. |
 | `press_fit_insert_simplified()` | Simplified envelope of 21 × McMaster-Carr **95117A499** M3 press-fit nuts. Threads not modelled. |
-| `build_assembly()` | Full `cadquery.Assembly` with plates, 4 sleeves, 4 standoffs, 21 inserts. |
+| `build_assembly()` | Full labeled `build123d` Compound assembly with plates, 4 sleeves, 4 standoffs, 21 inserts. |
 
 Exact coordinates and defaults live in [`src/viterbo_payload_standard/dims.py`](src/viterbo_payload_standard/dims.py).
 
@@ -104,7 +104,7 @@ Both plates have them, aligned in plan, so connectors can pass through both.
 python -m pytest -q
 ```
 
-The tests check the CadQuery plates against the volumes and bounding boxes extracted from the original STEP export (corrected Bottom Plate = 541,330.3 mm³; Avionics Plate = 64,086.7 mm³) and exercise the point and mount helpers.
+The tests check the build123d models against the volumes and bounding boxes extracted from the original STEP export (corrected Bottom Plate = 541,330.3 mm³; Avionics Plate = 64,086.7 mm³) and exercise the point and mount helpers.
 
 ## Notes
 

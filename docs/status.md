@@ -4,7 +4,8 @@
 
 - Original Fusion 360 project (`.f3z`), STEP (`.step`), and Inventor-format archive (`.zip`) — untouched, in [`../source/fusion-export-2026-12-25/`](../source/fusion-export-2026-12-25/). The 02:31 export includes the two wire cut-outs in the Bottom Plate; the earlier 02:16 export did not.
 - Specification in [`../standard.md`](../standard.md): required items, reference geometry, and hardware.
-- CadQuery package in [`../cad/`](../cad/): both plates, sleeves, simplified standoff/insert envelopes, mount helper, tests and an example.
+- Requirements SRS in [`SRS.md`](SRS.md): compact Fortney Manufacturing engineering-standards profile, validated with 0 errors / 0 warnings, CI in `.github/workflows/srs.yml`.
+- build123d package in [`../cad/`](../cad/): both plates, sleeves, simplified standoff/insert envelopes, mount helper, tests and an example.
 - Generated STEP/STL files and `standard_points.csv` in [`../exports/`](../exports/).
 - Diagrams in [`images/`](images/).
 

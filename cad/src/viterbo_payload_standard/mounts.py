@@ -4,7 +4,17 @@ from __future__ import annotations
 
 from typing import Iterable, Sequence
 
-import cadquery as cq
+from build123d import (
+    Align,
+    Circle,
+    Cylinder,
+    Polyline,
+    Pos,
+    Rectangle,
+    RectangleRounded,
+    extrude,
+    make_face,
+)
 
 from .dims import BottomPlateSpec, StandardPoint, DEFAULT_BOTTOM_PLATE
 
@@ -58,8 +68,8 @@ def mount_plate(
     mount_points: Iterable[tuple[float, float]] = (),
     mount_hole_dia: float = 3.2,
     extra_holes: Iterable[tuple[float, float, float]] = (),
-) -> cq.Workplane:
-    """Create a simple custom plate/payload mount with bolt holes.
+):
+    """Create a simple custom plate/payload mount with bolt holes (build123d Part).
 
     The outline can be a rectangle (width + depth), a circle (circle_diameter),
     or a custom polygon (outline_polygon: list of (x, y) vertices in standard
@@ -76,50 +86,33 @@ def mount_plate(
     if outline_polygon is not None:
         if len(outline_polygon) < 3:
             raise ValueError("outline_polygon needs at least 3 vertices")
-        base = (
-            cq.Workplane("XY")
-            .workplane(offset=z_bottom)
-            .polyline([tuple(p) for p in outline_polygon])
-            .close()
-            .extrude(thickness)
-        )
+        face = make_face(Polyline(*[tuple(p) for p in outline_polygon], close=True))
     elif circle_diameter is not None:
-        base = (
-            cq.Workplane("XY")
-            .workplane(offset=z_bottom)
-            .center(center[0], center[1])
-            .circle(circle_diameter / 2.0)
-            .extrude(thickness)
-        )
+        face = Pos(center[0], center[1], 0.0) * Circle(circle_diameter / 2.0)
     else:
         if width is None or depth is None:
             raise ValueError("provide width and depth, circle_diameter, or outline_polygon")
-        base = (
-            cq.Workplane("XY")
-            .workplane(offset=z_bottom)
-            .center(center[0], center[1])
-            .rect(width, depth)
-            .extrude(thickness)
-        )
         if corner_radius > 0:
-            base = base.edges("|Z").fillet(corner_radius)
+            face = Pos(center[0], center[1], 0.0) * RectangleRounded(width, depth, corner_radius)
+        else:
+            face = Pos(center[0], center[1], 0.0) * Rectangle(width, depth)
 
-    solid = base.val()
+    solid = Pos(0.0, 0.0, z_bottom) * extrude(face, thickness)
     z0 = z_bottom - 0.5
     height = thickness + 1.0
 
     for x, y in mount_points:
-        tool = cq.Solid.makeCylinder(
-            mount_hole_dia / 2.0, height, cq.Vector(x, y, z0), cq.Vector(0, 0, 1)
+        tool = Pos(x, y, z0) * Cylinder(
+            mount_hole_dia / 2.0, height, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
-        solid = solid.cut(tool)
+        solid = solid - tool
 
     for x, y, dia in extra_holes:
         if dia <= 0:
             raise ValueError("extra hole diameter must be positive")
-        tool = cq.Solid.makeCylinder(
-            dia / 2.0, height, cq.Vector(x, y, z0), cq.Vector(0, 0, 1)
+        tool = Pos(x, y, z0) * Cylinder(
+            dia / 2.0, height, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
-        solid = solid.cut(tool)
+        solid = solid - tool
 
-    return cq.Workplane(obj=solid)
+    return solid
